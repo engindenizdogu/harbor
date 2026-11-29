@@ -50,6 +50,5 @@ While KV caching significantly reduces computation time and latency, it comes wi
 - [Hugging Face Blog: KV Caching Explained](https://huggingface.co/blog/not-lain/kv-caching) — A detailed blog post walking through how KV Caching works, explaining its key advantages and memory trade-offs in Transformers.
 
 ## Related Concepts
-- [[Transformer Architecture]]
-- [[Attention Mechanism]]
+- [[Attention & Transformers]]
 - [[Autoregressive Models]]

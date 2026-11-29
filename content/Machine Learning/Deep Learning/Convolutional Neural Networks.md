@@ -1,6 +1,6 @@
 ---
 title: Convolutional Neural Networks
-tags: [machine-learning, deep-learning]
+tags: [machine-learning, deep-learning, auto-captured]
 draft: false
 ---
 Convolutional Neural Networks are designed to process grid-like data, such as images. They use convolution operations in place of general matrix multiplication in at least one of their layers.
@@ -9,6 +9,30 @@ Convolutional Neural Networks are designed to process grid-like data, such as im
 During the forward pass, a filter (kernel) $W$ slides over the input $X$ to produce an output feature map $Y$.
 For a simple 2D convolution (without padding or stride):
 $$ Y_{i,j} = \sum_m \sum_n X_{i+m, j+n} W_{m,n} + b $$
+
+## Output Size After a Convolution Layer
+Height and width are computed separately with the same formula:
+
+$$ O = \left\lfloor \frac{N - K + 2P}{S} \right\rfloor + 1 $$
+
+- $N$: input size (height or width)
+- $K$: kernel (filter) size
+- $P$: padding added to each side
+- $S$: stride, the step between neighbouring filter positions
+
+The output depth equals the number of filters, whatever the input depth. The floor means that positions where the kernel does not fully fit are dropped.
+
+| Example | Calculation | Output |
+| ------- | ----------- | ------ |
+| 96 filters, $N=227$, $K=11$, $P=0$, $S=4$ (first layer of [[AlexNet]]) | $(227 - 11)/4 + 1 = 55$ | 55 x 55 x 96 |
+| Max-pooling on that output, $K=3$, $S=2$ | $(55 - 3)/2 + 1 = 27$ | 27 x 27 x 96 |
+| $N=28$, $K=3$, $P=1$, $S=1$ | $(28 - 3 + 2)/1 + 1 = 28$ | 28 x 28 |
+
+- **Same padding:** with stride 1 and an odd $K$, choosing $P = (K-1)/2$ keeps the spatial size unchanged. **Valid** means no padding ($P=0$). See [[Image Borders and Padding]] for what to pad with.
+- **Pooling:** pooling layers follow the same formula and keep the depth unchanged.
+- **Dilation:** a dilation $D$ spreads the kernel apart, so replace $K$ with the effective size $D(K-1) + 1$.
+
+*Source: [PyTorch Conv2d documentation](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)*
 
 ## Backpropagation in CNNs
 
@@ -43,3 +67,5 @@ Pooling layers have no learnable parameters, but gradients still need to flow th
 - **Average Pooling:** During the forward pass, the average of the window is taken. During backpropagation, the incoming gradient is **distributed equally** among all elements in the pooling window (i.e., divided by the window size).
 
 *For the mathematical prerequisites, see [[9. Vector Calculus]] and [[Neural Networks]] for the general backpropagation chain rule.*
+
+Famous CNN architectures and how they developed: [[AlexNet]], [[History of Image Classification]].

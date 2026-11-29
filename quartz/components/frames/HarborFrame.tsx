@@ -50,21 +50,26 @@ export const HarborFrame: PageFrame = {
     right,
   }: PageFrameProps) {
     const slug = componentData.fileData.slug!
+    // The 404 page is served at whatever URL was missing, so relative links would
+    // resolve against that URL. Link from the site's base path instead.
+    const notFound = slug === "404"
+    const basePath = new URL(
+      `https://${componentData.cfg.baseUrl ?? "example.com"}`,
+    ).pathname.replace(/\/$/, "")
+    const root = notFound ? basePath : pathToRoot(slug)
+    const pageHref = (target: FullSlug) =>
+      notFound ? `${root}/${target.replace(/(^|\/)index$/, "$1")}` : resolveRelative(slug, target)
     return (
       <>
         <div class="harbor-topbar">
           <div class="harbor-topbar-inner">
-            <a class="harbor-brand" href={pathToRoot(slug)}>
+            <a class="harbor-brand" href={notFound ? `${root}/` : root}>
               {componentData.cfg.pageTitle}
             </a>
             <nav class="harbor-nav" aria-label="Primary">
               {navLinks.map((link) => (
                 <a
-                  href={
-                    link.staticPath
-                      ? `${pathToRoot(slug)}/${link.staticPath}`
-                      : resolveRelative(slug, link.slug)
-                  }
+                  href={link.staticPath ? `${root}/${link.staticPath}` : pageHref(link.slug)}
                   data-router-ignore={link.staticPath ? "" : undefined}
                   class={link.match(slug) ? "active" : undefined}
                   aria-current={link.match(slug) ? "page" : undefined}

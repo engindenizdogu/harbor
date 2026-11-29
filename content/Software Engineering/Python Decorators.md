@@ -216,4 +216,4 @@ def decorator(func):
 ## Connections
 - [[Python]] — first-class functions, `@abstractmethod`, `@contextmanager`
 - [[Python#Context Manager Protocol]] — `@contextmanager` is itself a decorator
-- [[Closures]] — decorators rely on closures to capture `func` in `wrapper`
+- Closures — decorators rely on closures to capture `func` in `wrapper`

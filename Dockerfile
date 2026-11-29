@@ -9,6 +9,8 @@ COPY package-lock.json* .
 COPY .npmrc* .
 COPY quartz/ ./quartz/
 COPY quartz.lock.json* .
+# npm install applies these through the postinstall script
+COPY patches/ ./patches/
 RUN npm install; npx quartz plugin install
 
 FROM node:22-slim

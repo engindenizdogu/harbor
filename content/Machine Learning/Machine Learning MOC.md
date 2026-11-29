@@ -77,6 +77,8 @@ Neural network fundamentals and architectures, located in the `Deep Learning/` d
 - [[Activation Functions]] - Non-linearities and when to use them.
 - [[Batch Normalization]] - Stable gradients and faster convergence.
 - [[Convolutional Neural Networks]] - Forward pass, backpropagation through convolutional and pooling layers.
+- [[History of Image Classification]] - From hand-crafted features to deep CNNs and Transformers, with ImageNet challenge results by year.
+- [[AlexNet]] - The 2012 ImageNet winner: architecture, ReLU, GPUs, dropout, augmentation, and training recipe.
 - [[Autoencoders]] - Bottleneck architectures, reconstruction loss, and latent spaces.
 - [[Graph Neural Networks]] - Message passing over graphs: GCN, GraphSAGE, GAT, and tasks such as node classification and link prediction. Related: [[Centrality Measures]].
 - [[GPU Performance and Kernels]] - What a GPU kernel is, compute vs. memory-bandwidth vs. overhead bottlenecks, arithmetic intensity, and operator fusion. Related: [[KV Cache]].

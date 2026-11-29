@@ -39,6 +39,32 @@ flowchart LR
 
 The chain above is **traceability**: a link from a requirement or use case to whatever realizes it, down to the deployed artifact. A model with broken traceability is the MBSE equivalent of a requirement nobody implemented.
 
+## SysML in Detail
+**SysML** is a general-purpose graphical modeling language for specifying, analyzing, designing and verifying systems that combine hardware, software, people and processes. It is the standard language of MBSE. Version 1.0 was adopted by the OMG in 2006 as a profile (an extension) of UML 2.
+
+### SysML v1: nine diagrams in four pillars
+| Pillar | Diagrams | Purpose |
+|---|---|---|
+| **Structure** | block definition, internal block, package | what the system is made of and how parts connect |
+| **Behavior** | activity, sequence, state machine, use case | what the system does |
+| **Requirements** | requirement | what the system must satisfy, with traceability |
+| **Parametrics** | parametric | equations and constraints linking properties such as mass, power and cost |
+
+Core concepts:
+- **Block:** the basic unit of structure, replacing UML's class. It can represent hardware, software, a person or a facility, with parts, properties and ports.
+- **Ports and flows:** what passes between blocks (signals, energy, fluids, data).
+- **Requirement relationships:** `satisfy` (a design element meets a requirement), `verify` (a test checks it), `derive` (one requirement comes from another) and `refine` (adds detail). These links are the traceability chain.
+- **Allocation:** maps one model element onto another, such as a behavior onto the block that performs it, or software onto hardware.
+
+### SysML v2
+- The OMG adopted beta specifications of **KerML** (the underlying kernel language), **SysML v2** and the **Systems Modeling API** in June 2023, and the specifications were formally adopted as of 30 June 2025.
+- v2 is no longer a UML profile: it has its own metamodel built on KerML.
+- It adds a **textual notation** alongside graphical and tabular views, and a **standard API** so tools can read and write models programmatically.
+- Its scope covers structure, behavior, requirements, analysis, verification, and views and viewpoints.
+
+### The model as a graph
+A SysML model is a typed graph: blocks, requirements and actions are nodes, and composition, `satisfy`, flow and dependency relations are edges. Consistency checks then become graph queries, for example a requirement with no `satisfy` edge or a block that no behavior is allocated to. See [[Specification Models as Graphs]].
+
 ## XMI: the Interchange Format
 
 Modeling tools such as Cameo Systems Modeler (formerly MagicDraw) store models in tool-specific formats. **XMI** (XML Metadata Interchange, also an OMG standard) is the XML format meant to move a model between tools. An XMI export is a flat list of elements, each with an ID, and relationships refer to other elements by ID. Reading it programmatically means parsing the XML and following those ID references.
@@ -84,6 +110,7 @@ Typical findings when reviewing such a model:
 These checks can be automated once the model is a graph. See [[Specification Models as Graphs]].
 
 ## Sources
+- OMG: [SysML v2 adoption press release, July 2025](https://www.omg.org/news/releases/pr2025/07-21-25.htm), [SysML v2 beta adoption, July 2023](https://www.omg.org/news/releases/pr2023/07-10-23.htm), [SysML v2 overview](https://omg.org/pdf/SysML-v2-Overview.pdf), [Wikipedia: Systems modeling language](https://en.wikipedia.org/wiki/Systems_modeling_language)
 - OMG: [SysML specification](https://www.omg.org/spec/SysML/), [UML specification](https://www.omg.org/spec/UML/), [XMI specification](https://www.omg.org/spec/XMI/)
 - Element counts and findings come from the author's analysis of one example model.
 

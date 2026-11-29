@@ -36,4 +36,4 @@ To handle complex environments (like Atari games), the Q-table is replaced with 
 ## See Also
 - [[Reinforcement Learning]]
 - [[Deep Reinforcement Learning]]
-- [[SARSA]] - The on-policy counterpart to Q-Learning.
+- SARSA - The on-policy counterpart to Q-Learning.

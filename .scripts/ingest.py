@@ -8,6 +8,7 @@ Scaffold: customize the mapping logic (tags, destination, MOC layout) for each
 batch before running. Conventions live in CLAUDE.md.
 """
 
+import json
 import re
 from pathlib import Path
 
@@ -18,6 +19,12 @@ TOC_PATH = CONTENT_DIR / "toc.md"
 
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.DOTALL)
 TITLE_LINE = re.compile(r"^title:\s*[\"']?(.*?)[\"']?\s*$", re.MULTILINE)
+DRAFT_LINE = re.compile(r"^draft:\s*[\"']?true[\"']?\s*$", re.MULTILINE | re.IGNORECASE)
+
+
+def yaml_string(text):
+    """Quote text for front matter, so colons and brackets cannot break the YAML."""
+    return json.dumps(text, ensure_ascii=False)
 
 
 def clean_summary(body):
@@ -31,17 +38,19 @@ def clean_summary(body):
 
 
 def split_note(content, filename):
-    """Return (title, body) with any existing front matter and duplicate H1 removed."""
+    """Return (title, body, draft) with existing front matter and duplicate H1 removed."""
     title = filename[:-3]
     body = content
+    draft = False
     match = FRONT_MATTER.match(content)
     if match:
         body = content[match.end():]
         title_match = TITLE_LINE.search(match.group(1))
         if title_match and title_match.group(1):
             title = title_match.group(1)
+        draft = bool(DRAFT_LINE.search(match.group(1)))
     body = re.sub(r"\A\s*# " + re.escape(title) + r"\s*\n", "", body).lstrip("\n")
-    return title, body
+    return title, body, draft
 
 
 def register_domain(domain, moc_name):
@@ -63,7 +72,7 @@ def update_moc(moc_path, domain, tag, moc_lines):
         content = moc_path.read_text()
     else:
         content = (
-            f"---\ntitle: {domain} MOC\ntags: [{tag}, moc]\ndraft: false\n---\n"
+            f"---\ntitle: {yaml_string(domain + ' MOC')}\ntags: [{tag}, moc]\ndraft: false\n---\n"
             "Map of Contents\n\n## Notes\n"
         )
     block = "\n".join(moc_lines) + "\n"
@@ -94,10 +103,16 @@ def ingest_domain(domain_dir):
             print(f"SKIPPED (already exists, left in place): {dest.relative_to(ROOT)}")
             continue
 
-        title, body = split_note(src.read_text(), src.name)
-        front_matter = f"---\ntitle: {title}\ntags: [{tag}]\ndraft: false\n---\n"
+        title, body, draft = split_note(src.read_text(), src.name)
+        front_matter = (
+            f"---\ntitle: {yaml_string(title)}\ntags: [{tag}]\ndraft: {str(draft).lower()}\n---\n"
+        )
         dest.write_text(front_matter + body)
-        moc_lines.append(f"- [[{src.stem}]] - {clean_summary(body)}")
+        if draft:
+            # Drafts are left off the site, so a public MOC must not link to them
+            print(f"DRAFT (not added to the MOC): {dest.relative_to(ROOT)}")
+        else:
+            moc_lines.append(f"- [[{src.stem}]] - {clean_summary(body)}")
         src.unlink()
 
     if moc_lines:

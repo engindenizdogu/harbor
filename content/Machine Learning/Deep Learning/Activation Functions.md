@@ -290,7 +290,7 @@ $$\frac{\partial \mathcal{L}}{\partial w^{(1)}} = \frac{\partial \mathcal{L}}{\p
 
 After $L = 10$ layers with sigmoid, the gradient is multiplied by at most $0.25^{10} \approx 10^{-6}$ — effectively zero. The network cannot learn.
 
-**Solutions:** ReLU and its variants, skip connections ([[Residual Networks]]), layer normalization, careful weight initialization.
+**Solutions:** ReLU and its variants, skip connections (Residual Networks), layer normalization, careful weight initialization.
 
 ---
 
@@ -309,9 +309,9 @@ After $L = 10$ layers with sigmoid, the gradient is multiplied by at most $0.25^
 ## Related Concepts
 
 - [[Loss Functions]] — activation functions define what a network can represent; loss functions define what it optimizes
-- [[Backpropagation]] — the mechanism by which activation derivatives flow to update weights
+- Backpropagation — the mechanism by which activation derivatives flow to update weights
 - [[Batch Normalization]] — often used alongside activations to stabilize training; can reduce the importance of activation choice
-- [[Neural Network Architectures]]
+- Neural Network Architectures
 
 ---
 

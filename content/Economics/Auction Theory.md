@@ -9,7 +9,7 @@ draft: false
 ---
 Auction theory is a branch of applied economics and game theory that studies how bidders behave in auction markets and explores how auction rules—such as format, pricing, and information structure—influence outcomes. It provides a framework for designing efficient auctions to achieve goals like revenue maximization for sellers or cost minimization for buyers.
 
-In the context of [[Machine Learning]] and artificial intelligence, auction theory is foundational for algorithmic bidding, mechanism design, and systems like [[Learning To Rank]] and online advertising.
+In the context of [[Machine Learning MOC|machine learning]] and artificial intelligence, auction theory is foundational for algorithmic bidding, mechanism design, and systems like [[Learning To Rank]] and online advertising.
 
 ## Key Concepts
 

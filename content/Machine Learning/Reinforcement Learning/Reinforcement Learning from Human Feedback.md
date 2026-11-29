@@ -26,7 +26,7 @@ flowchart LR
 2. **Preference collection.** Sample several responses per prompt from the policy; humans rank them or choose the better one.
 3. **Reward model.** Fit a scalar scoring model $r_\theta(x, y)$ with a pairwise (Bradley-Terry) loss, where $y_w$ is the preferred and $y_l$ the rejected response:
    $$\mathcal{L}(\theta) = -\mathbb{E}\left[\log \sigma\big(r_\theta(x, y_w) - r_\theta(x, y_l)\big)\right]$$
-4. **RL optimization.** Update the policy with PPO (see [[Policy Gradient Methods]]) to maximize the learned reward, with a KL penalty that keeps it close to the reference model:
+4. **RL optimization.** Update the policy with PPO (see Policy Gradient Methods) to maximize the learned reward, with a KL penalty that keeps it close to the reference model:
    $$\max_{\pi}\ \mathbb{E}_{x,\,y\sim\pi}\left[r_\theta(x, y)\right] - \beta\, D_{KL}\big(\pi \,\|\, \pi_{ref}\big)$$
    Without the penalty the policy drifts toward outputs that fool the reward model but read badly.
 
@@ -47,7 +47,7 @@ This pair becomes one training example: the reward model is pushed to give B a h
 
 | Form | What the human provides | Example |
 | ---- | ----------------------- | ------- |
-| Demonstrations | Expert trajectories to copy (imitation learning) or to infer a reward from (inverse RL, see [[Inverse Reinforcement Learning]]) | Driving from expert logs |
+| Demonstrations | Expert trajectories to copy (imitation learning) or to infer a reward from (inverse RL, see Inverse Reinforcement Learning) | Driving from expert logs |
 | Preference-based RL | Pairwise comparisons of trajectory segments | Atari and simulated robot locomotion |
 | Interactive correction | Corrections or interventions during execution (e.g. DAgger, TAMER) | Operator nudges a robot arm |
 | Safe oversight | Approval or veto of risky actions | Human takes over before a dangerous step |
@@ -81,6 +81,6 @@ This pair becomes one training example: the reward model is pushed to give B a h
 - [[Reinforcement Learning]] - Agent, environment, and reward basics.
 - [[Deep Reinforcement Learning from Human Preferences]] - The 2017 paper that introduced the method.
 - [[Actor-Critic Methods]] - PPO and related optimizers used in the RL step.
-- [[Policy Gradient Methods]] - PPO, the optimizer typically used in the RL step.
+- Policy Gradient Methods - PPO, the optimizer typically used in the RL step.
 - [[Large Language Models]] - The models RLHF is most often applied to.
 - [[Loss Functions]] - Background on pairwise and classification losses.

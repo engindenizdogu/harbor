@@ -93,4 +93,4 @@ MCP is dynamic. Servers can notify clients of changes without being polled.
 ## Related Notes
 - [[Software Engineering MOC]]
 - [[AI App Generation and Discovery]]
-- [[JSON-RPC Protocol]]
+- JSON-RPC Protocol

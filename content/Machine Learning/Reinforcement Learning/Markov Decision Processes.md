@@ -38,5 +38,5 @@ $$V_\pi(s) = \sum_{a \in A} \pi(a|s) \sum_{s' \in S} P(s'|s, a) [R(s, a, s') + \
 
 ## See Also
 - [[Reinforcement Learning]]
-- [[Bellman Equations]]
+- Bellman Equations
 - [[Dynamic Programming]]

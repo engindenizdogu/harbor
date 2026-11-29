@@ -3,7 +3,7 @@ title: Computer Vision MOC
 tags: [computer-vision, moc]
 draft: false
 ---
-Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], and image generation lives in [[Generative AI MOC]].
+Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], starting from [[History of Image Classification]], and image generation lives in [[Generative AI MOC]].
 
 ## Fundamentals
 - [[Image Representation and Indexing]] - Arrays, channels, data types, (x, y) vs. (row, column), slicing, and views vs. copies.
@@ -67,7 +67,7 @@ Map of Contents. Classical image analysis built from first principles: pixels an
 - [[SIFT and Matching Snippets]] - OpenCV SIFT, ratio-test matching, RANSAC verification, and from-scratch DoG and matching code.
 - [[Template Matching Snippets]] - SAD and NCC matchers, Gaussian filtering, the multi-scale search, NMS, integral images, and noise generation.
 - [[RANSAC Snippets]] - Synthetic lines, SVD line fit, and a RANSAC loop.
-- [[CS558 - Computer Vision Coursework]] - Coursework results using these techniques.
+- [[CS558 - Computer Vision Coursework|Computer Vision Coursework]] - Coursework results using these techniques.
 
 ## Related Domains
 - [[Machine Learning MOC]] - Neural networks and learning methods.

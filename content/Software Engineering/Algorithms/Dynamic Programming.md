@@ -101,9 +101,9 @@ DP is used for resource allocation, inventory management, and modeling optimal c
 - **Shortest Path Algorithms**: Dijkstra’s and Bellman-Ford algorithms use DP principles to find optimal routes in graphs.
 
 ## See Also
-- [[Graph Theory]]
+- Graph Theory
 - [[Reinforcement Learning MOC]]
-- [[Optimization Techniques]]
-- [[Complexity Theory]]
+- Optimization Techniques
+- Complexity Theory
 
 *Source: [Dynamic Programming - Wikipedia](https://en.wikipedia.org/wiki/Dynamic_programming)*

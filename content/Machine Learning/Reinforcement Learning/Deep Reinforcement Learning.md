@@ -35,4 +35,4 @@ A hybrid approach:
 - [[Reinforcement Learning MOC]]
 - [[Neural Networks]]
 - [[Convolutional Neural Networks]]
-- [[Deep Q-Networks]]
+- Deep Q-Networks

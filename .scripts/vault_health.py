@@ -8,7 +8,8 @@ python3 .scripts/vault_health.py --drain --session-id ID  print and claim that s
 python3 .scripts/vault_health.py --drain --all  print and claim every session's queue
 python3 .scripts/vault_health.py --drain --stale  print and claim queues untouched for 12h+
 python3 .scripts/vault_health.py --status --session-id ID  list queued entries per session (read-only)
-python3 .scripts/vault_health.py --drain-done  delete claimed queue files after processing
+python3 .scripts/vault_health.py --drain-done  delete this session's claimed queue files
+                                            after processing
 python3 .scripts/vault_health.py --session  SessionStart hook: session id, queue status,
                                             pending sources/inbox, plus a
                                             lint summary at most every 30 days
@@ -153,27 +154,39 @@ def enqueue(sid):
     print(f"Queued {len(entries)} entry(ies).")
 
 
+def claimant():
+    """Id that owns the files a flush claims: --session-id, else the shell's session."""
+    return safe_id(arg_value("--session-id") or os.environ.get("CLAUDE_CODE_SESSION_ID"))
+
+
+def claim(path, dest):
+    """Move a file to dest and restart its stranded timer. None if another flush got it."""
+    try:
+        os.utime(path)
+        os.rename(path, dest)
+    except FileNotFoundError:
+        return None
+    return dest
+
+
 def drain(sid, mode):
     """Claim queue files by moving them into draining/ (atomic), then print them.
-    Files stranded in draining/ by an interrupted flush are picked up after a delay."""
+    Files stranded in draining/ by an interrupted flush are picked up after a delay.
+    Claimed files are named <claimant>@<time>-<session>.md."""
     DRAINING.mkdir(parents=True, exist_ok=True)
-    claimed = [p for p in DRAINING.glob("*.md") if time.time() - p.stat().st_mtime > STALE_DRAIN_MINUTES * 60]
+    owner = claimant()
+    stranded = [p for p in DRAINING.glob("*.md") if time.time() - p.stat().st_mtime > STALE_DRAIN_MINUTES * 60]
     candidates = {"all": queue_files(),
                   "stale": [p for p in queue_files() if age_hours(p) > AUTO_FLUSH_HOURS],
                   "own": [QUEUE / f"{sid}.md"]}[mode]
-    for p in candidates:
-        dest = DRAINING / f"{int(time.time() * 1000)}-{p.name}"
-        try:
-            os.rename(p, dest)
-        except FileNotFoundError:
-            continue
-        os.utime(dest)
-        claimed.append(dest)
+    moves = [(p, f"{owner}@{p.name.split('@', 1)[-1]}") for p in stranded]
+    moves += [(p, f"{owner}@{int(time.time() * 1000)}-{p.name}") for p in candidates]
+    claimed = [d for p, name in moves if (d := claim(p, DRAINING / name))]
     if not claimed:
         print("Queue empty.")
         return
     for p in claimed:
-        print(f"=== session {p.stem.split('-', 1)[1]} ===")
+        print(f"=== session {p.stem.split('@', 1)[-1].split('-', 1)[1]} ===")
         print(p.read_text().rstrip() + "\n")
     print(f"Drained {len(claimed)} file(s). After writing the notes, run --drain-done.")
 
@@ -195,9 +208,19 @@ def status(sid):
 
 
 def drain_done():
+    """Delete only the files this session claimed; other flushes may still be writing."""
+    ids = (arg_value("--session-id"), os.environ.get("CLAUDE_CODE_SESSION_ID"))
+    owners = {safe_id(i) for i in ids if i} or {"manual"}
+    removed = left = 0
     for p in DRAINING.glob("*.md") if DRAINING.exists() else []:
-        p.unlink()
-    print("Cleared drained queue files.")
+        if p.name.split("@", 1)[0] in owners:
+            p.unlink()
+            removed += 1
+        else:
+            left += 1
+    print(f"Cleared {removed} drained queue file(s).")
+    if left:
+        print(f"Left {left} file(s) claimed by other sessions.")
 
 
 def queue_status(sid):
