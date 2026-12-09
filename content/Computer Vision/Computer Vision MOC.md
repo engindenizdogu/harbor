@@ -3,7 +3,7 @@ title: Computer Vision MOC
 tags: [computer-vision, moc]
 draft: false
 ---
-Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], starting from [[History of Image Classification]] and [[U-Net and Semantic Segmentation]], and image generation lives in [[Generative AI MOC]].
+Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], starting from [[History of Image Classification]], [[Object Detection]] and [[Semantic Segmentation]], and image generation lives in [[Generative AI MOC]].
 
 ## Fundamentals
 - [[Image Representation and Indexing]] - Arrays, channels, data types, (x, y) vs. (row, column), slicing, and views vs. copies.
@@ -54,6 +54,9 @@ Map of Contents. Classical image analysis built from first principles: pixels an
 - [[Aliasing and Downsampling]] - Why a low-pass filter must come before subsampling.
 - [[Image Interpolation]] - Linear, bilinear, and bicubic interpolation, inverse mapping for resizing, and demosaicing a Bayer sensor.
 - [[Image Pyramids]] - Gaussian and Laplacian pyramids, REDUCE and EXPAND, and uses from search to blending.
+
+## Segmentation
+- [[Image Segmentation]] - Semantic, instance, panoptic and promptable segmentation; classical methods (Otsu, watershed, k-means, SLIC, graph cuts, GrabCut, active contours) and the deep-learning models that replaced them.
 
 ## Model Fitting
 - [[Least-Squares Line Fitting]] - OLS vs. total least squares, the normal equations, the eigenvector/SVD solution, and sensitivity to outliers.

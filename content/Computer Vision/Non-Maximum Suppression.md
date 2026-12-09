@@ -49,4 +49,4 @@ Code for both forms: [[Template Matching Snippets]].
 *Sources: [Datature glossary: Non-Maximum Suppression](https://datature.io/glossary/non-maximum-suppression-nms); [Hosang et al., Learning non-maximum suppression](https://arxiv.org/pdf/1705.02950).*
 
 ---
-*Related:* [[Computer Vision MOC]], [[Template Matching]], [[Multi-Scale Template Matching]], [[Harris Corner Detector]], [[Corner Detection Snippets]]
+*Related:* [[Computer Vision MOC]], [[Template Matching]], [[Multi-Scale Template Matching]], [[Harris Corner Detector]], [[Object Detection]], [[YOLO]], [[Corner Detection Snippets]]

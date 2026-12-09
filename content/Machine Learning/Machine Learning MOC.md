@@ -81,7 +81,11 @@ Neural network fundamentals and architectures, located in the `Deep Learning/` d
 - [[History of Image Classification]] - From hand-crafted features to deep CNNs and Transformers, with ImageNet challenge results by year.
 - [[LeNet-5]] - The classic small CNN: original and modern layouts, shape and parameter trace, and a CIFAR-10 data-size experiment.
 - [[AlexNet]] - The 2012 ImageNet winner: architecture, ReLU, GPUs, dropout, augmentation, and training recipe.
-- [[U-Net and Semantic Segmentation]] - Per-pixel classification: segmentation tasks, FCN, the U-Net encoder-decoder, skip-merge and upsampling choices, and a worked example.
+- [[R-CNN Family]] - Detection before YOLO: sliding windows, Viola-Jones, HOG and DPM, then R-CNN, SPPnet, Fast and Faster R-CNN, and Mask R-CNN.
+- [[Object Detection]] - Boxes, anchors, two-stage vs. one-stage vs. Transformer detectors, label assignment, NMS, and mAP.
+- [[YOLO]] - One-pass real-time detection: the grid formulation and loss, versions from v1 to YOLO26, and practical use.
+- [[Semantic Segmentation]] - Per-pixel classification: FCN, encoder-decoders, dilated convolution and DeepLab, Transformers, training, mIoU, and datasets.
+- [[U-Net]] - The encoder-decoder with skip connections: architecture, design choices, variants, and a worked foreground-segmentation example.
 - [[Autoencoders]] - Bottleneck architectures, reconstruction loss, and latent spaces.
 - [[Graph Neural Networks]] - Message passing over graphs: GCN, GraphSAGE, GAT, and tasks such as node classification and link prediction. Related: [[Centrality Measures]].
 - [[GPU Performance and Kernels]] - What a GPU kernel is, compute vs. memory-bandwidth vs. overhead bottlenecks, arithmetic intensity, and operator fusion. Related: [[KV Cache]].

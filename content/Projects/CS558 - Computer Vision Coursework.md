@@ -76,8 +76,8 @@ flowchart LR
 - Least squares is dragged by outliers, while RANSAC's consensus voting ignores them: see [[RANSAC]].
 - ReLU networks interpolate well but extrapolate linearly, so sparse tails of the input distribution dominate the test error: see [[Neural Networks]].
 - With a fixed batch size and epoch count, less data also means fewer gradient steps, which confounds data-size studies; a high learning rate makes the final epoch much worse than the best: see [[LeNet-5]].
-- Skip connections restore the boundary detail that downsampling loses, and resizing to the skip's exact size removes input-size constraints: see [[U-Net and Semantic Segmentation]].
+- Skip connections restore the boundary detail that downsampling loses, and resizing to the skip's exact size removes input-size constraints: see [[U-Net]].
 - Pixel accuracy rewards predicting the majority class; IoU ignores true negatives and exposes it: see [[Intersection over Union]].
 
 ---
-*Related:* [[Projects/index|Projects MOC]], [[Computer Vision MOC]], [[Harris Corner Detector]], [[Multi-Scale Template Matching]], [[RANSAC]], [[Image Stitching]], [[LeNet-5]], [[U-Net and Semantic Segmentation]], [[Template Matching Snippets]]
+*Related:* [[Projects/index|Projects MOC]], [[Computer Vision MOC]], [[Harris Corner Detector]], [[Multi-Scale Template Matching]], [[RANSAC]], [[Image Stitching]], [[LeNet-5]], [[U-Net]], [[Template Matching Snippets]]

@@ -44,7 +44,7 @@ True negatives do not appear. That is the point: in an image that is 70% backgro
 IoU itself is not differentiable over hard labels, but "soft" versions computed on predicted probabilities are, and are used as losses (soft Dice, Lovász-softmax) when foreground is rare. See the Dice and IoU section of [[Loss Functions]].
 
 ## Example: Binary Foreground Segmentation
-A small U-Net (see [[U-Net and Semantic Segmentation]]) evaluated on about 187 million validation pixels gave these shares:
+A small U-Net (see [[U-Net]]) evaluated on about 187 million validation pixels gave these shares:
 
 | | True background | True foreground |
 | --- | --- | --- |
@@ -64,4 +64,4 @@ Background is 66.6% of the pixels, so the all-background baseline already scores
 ---
 *Sources: Everingham et al., [The PASCAL Visual Object Classes Challenge](http://host.robots.ox.ac.uk/pascal/VOC/pubs/everingham10.pdf) (IJCV 2010), for the IoU segmentation and 0.5 detection criteria; [COCO detection evaluation](https://cocodataset.org/#detection-eval); Berman, Rannen Triki and Blaschko, [The Lovász-Softmax Loss](https://arxiv.org/abs/1705.08790) (CVPR 2018); scikit-learn, [confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html).*
 
-*Related:* [[Metrics and Model Evaluation]], [[ROC and AUC Curves]], [[U-Net and Semantic Segmentation]], [[Non-Maximum Suppression]]
+*Related:* [[Metrics and Model Evaluation]], [[ROC and AUC Curves]], [[Semantic Segmentation]], [[Object Detection]], [[U-Net]], [[Non-Maximum Suppression]]

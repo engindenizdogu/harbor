@@ -75,4 +75,4 @@ What the runs show:
 ---
 *Sources: LeCun et al., [Gradient-Based Learning Applied to Document Recognition](https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf) (Proc. IEEE 1998); Krizhevsky, [Learning Multiple Layers of Features from Tiny Images](https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf) (2009), the CIFAR-10 report; PyTorch, [Training a Classifier](https://docs.pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html) tutorial.*
 
-*Related:* [[Convolutional Neural Networks]], [[History of Image Classification]], [[AlexNet]], [[U-Net and Semantic Segmentation]]
+*Related:* [[Convolutional Neural Networks]], [[History of Image Classification]], [[AlexNet]], [[U-Net]]
