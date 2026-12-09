@@ -30,11 +30,11 @@ Deniz should never have to ask for notes. The vault updates itself from conversa
 7. **Maintenance is scripted, not manual.** The hook runs `.scripts/vault_health.py` (orphans, notes missing from their MOC, near-duplicate titles, front matter problems) at most every 30 days and reports pending Inbox items. Fix what it reports when it appears; do not run your own vault-wide audits.
 
 ## Commands
-Slash commands, defined in `.claude/commands/`. The plain words ("capture", "record", "ship") are ordinary conversation and trigger nothing.
+Slash commands, defined in `.claude/commands/`. The plain words ("capture", "record", "push") are ordinary conversation and trigger nothing.
 - **`/capture`**: Queue pending takeaways, flush this session's queue into notes, then continue the conversation.
 - **`/fin`**: Flush the queues of all sessions, report in one line, and sign off.
 - **`/queue`**: Show what is queued for the vault, per session (read-only).
-- **`/ship`**: Commit all current changes and push the current branch.
+- **`/push`**: Commit all current changes and push the current branch.
 
 ## Efficiency Rules (usage limits)
 - **Automatic means cheap.** Each captured takeaway should cost about 1 grep, 0-1 note reads, and 1-2 edits. Read `toc.md` or a whole MOC only when creating a domain or a note's place is genuinely unclear.
@@ -71,4 +71,4 @@ Slash commands, defined in `.claude/commands/`. The plain words ("capture", "rec
 
 ## Reference
 - `.scripts/README.md`: `ingest.py`, `vault_health.py`, and Quartz repo commands (site config, build/preview, checks, commit policy). Read it only when ingesting or changing the site.
-- Do not commit or push unless Deniz runs `/ship`.
+- Do not commit or push unless Deniz runs `/push`.

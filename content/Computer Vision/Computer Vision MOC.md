@@ -3,7 +3,7 @@ title: Computer Vision MOC
 tags: [computer-vision, moc]
 draft: false
 ---
-Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], starting from [[History of Image Classification]], and image generation lives in [[Generative AI MOC]].
+Map of Contents. Classical image analysis built from first principles: pixels and filtering, gradients and corners, matching patches, changing resolution, and fitting models robustly. Learned visual models (CNNs and beyond) live in [[Machine Learning MOC]], starting from [[History of Image Classification]] and [[U-Net and Semantic Segmentation]], and image generation lives in [[Generative AI MOC]].
 
 ## Fundamentals
 - [[Image Representation and Indexing]] - Arrays, channels, data types, (x, y) vs. (row, column), slicing, and views vs. copies.

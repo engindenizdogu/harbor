@@ -105,12 +105,12 @@ Had the model instead predicted $[0.7,\ 0.2,\ 0.1]$ (confident in cat), the loss
 
 ### Choosing the Right Variant
 
-| Task | Output layer | Loss | Label format |
-|---|---|---|---|
-| Binary (spam or not) | 1 unit, sigmoid | Binary cross-entropy | 0 or 1 |
-| Multi-class, one label per sample | $C$ units, softmax | Categorical cross-entropy | One-hot, e.g. `[0, 1, 0]` |
-| Multi-class, integer labels | $C$ units, softmax | Sparse categorical cross-entropy | Class index, e.g. `1` |
-| Multi-label (several can be true) | $C$ units, sigmoid each | Binary cross-entropy per class | Multi-hot, e.g. `[1, 0, 1]` |
+| Task                              | Output layer            | Loss                             | Label format                |
+| --------------------------------- | ----------------------- | -------------------------------- | --------------------------- |
+| Binary (spam or not)              | 1 unit, sigmoid         | Binary cross-entropy             | 0 or 1                      |
+| Multi-class, one label per sample | $C$ units, softmax      | Categorical cross-entropy        | One-hot, e.g. `[0, 1, 0]`   |
+| Multi-class, integer labels       | $C$ units, softmax      | Sparse categorical cross-entropy | Class index, e.g. `1`       |
+| Multi-label (several can be true) | $C$ units, sigmoid each | Binary cross-entropy per class   | Multi-hot, e.g. `[1, 0, 1]` |
 
 *Sparse* categorical cross-entropy computes the same value as the one-hot version; it only saves memory by storing the class index.
 

@@ -10,6 +10,7 @@ Core vocabulary, problem types, and evaluation, located in the `Foundations/` di
 - [[Glossary]] - Foundational machine learning definitions (Bias, Variance, etc.).
 - [[Machine Learning Domains]] - Breakdown of ML problem types (Classification, Regression, Unsupervised).
 - [[Metrics and Model Evaluation]] - Guide on evaluating models, bias/variance tradeoff, and regularization.
+- [[Intersection over Union]] - Overlap metric for segmentation and detection: IoU vs. pixel accuracy, Dice, mean IoU, and a worked confusion matrix.
 - [[ROC and AUC Curves]] - Threshold sweeps, AUC meaning, ROC vs. precision-recall under class imbalance, and choosing thresholds.
 - [[Probability Calibration]] - Reliability diagrams, Brier score, Platt and isotonic calibration, and why AUC does not imply good probabilities.
 - [[Clustering Evaluation Metrics]] - Purity, Rand Index, Adjusted Rand Index, NMI, and silhouette for judging clusters.
@@ -78,7 +79,9 @@ Neural network fundamentals and architectures, located in the `Deep Learning/` d
 - [[Batch Normalization]] - Stable gradients and faster convergence.
 - [[Convolutional Neural Networks]] - Forward pass, backpropagation through convolutional and pooling layers.
 - [[History of Image Classification]] - From hand-crafted features to deep CNNs and Transformers, with ImageNet challenge results by year.
+- [[LeNet-5]] - The classic small CNN: original and modern layouts, shape and parameter trace, and a CIFAR-10 data-size experiment.
 - [[AlexNet]] - The 2012 ImageNet winner: architecture, ReLU, GPUs, dropout, augmentation, and training recipe.
+- [[U-Net and Semantic Segmentation]] - Per-pixel classification: segmentation tasks, FCN, the U-Net encoder-decoder, skip-merge and upsampling choices, and a worked example.
 - [[Autoencoders]] - Bottleneck architectures, reconstruction loss, and latent spaces.
 - [[Graph Neural Networks]] - Message passing over graphs: GCN, GraphSAGE, GAT, and tasks such as node classification and link prediction. Related: [[Centrality Measures]].
 - [[GPU Performance and Kernels]] - What a GPU kernel is, compute vs. memory-bandwidth vs. overhead bottlenecks, arithmetic intensity, and operator fusion. Related: [[KV Cache]].

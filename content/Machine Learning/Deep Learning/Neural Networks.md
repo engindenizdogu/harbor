@@ -66,3 +66,24 @@ $$w_{new} = w_{old} - \eta \frac{\partial C}{\partial w}$$
 - **Universal Approximation Theorem:** A feedforward network with a single hidden layer and a finite number of neurons can approximate any continuous function.
 - **Vanishing Gradient:** In very deep networks using Sigmoid, gradients can become so small that weights stop updating. ReLU is often used to mitigate this.
 - **Overfitting:** Large networks can memorize training data. This is countered using techniques like **Dropout** (randomly disabling neurons) or **L2 Regularization**.
+
+# Example: Fitting a Smooth Function with an MLP
+A small regression experiment shows the universal approximation idea in practice, and how to tune it. Target: $f(x) = 0.5x_1^2 + 0.3x_1x_2 + 0.2x_2^2$, with inputs drawn as $2\,\mathcal{N}(0, 1) - 1$ per coordinate (mean -1, standard deviation 2). 1,000 training and 1,000 test points, MSE loss, full-batch SGD, ReLU hidden layers.
+
+| Network | Learning rate | Epochs | Train MSE | Test MSE |
+| --- | --- | --- | --- | --- |
+| 2-32-32-1 | 0.005 | 20,000 | 0.0020 | 0.0122 |
+| 2-32-64-32-1 | 0.0025 | 20,000 | 0.0015 | 0.0132 |
+
+**Tuning by reading the loss curve.**
+- Learning rate 0.1 (on a 2-8-8-1 net): the training loss never improved, so the steps overshot.
+- 0.001: the loss fell steadily but was still clearly sloping down after 10,000 epochs, so the steps were too small.
+- 0.005 with 20,000 epochs: the loss flattened (plot it on a log scale to see this). The deeper network was unstable at 0.005 and needed 0.0025: more layers multiply the effect of each step.
+
+![[mlp-quadratic-fit-loss-log.png]]
+
+**The train-test gap.** For the first 500 to 1,000 epochs the curves overlap: the network learns the overall bowl shape, which transfers to new points. After that, training loss keeps falling while test loss falls only slowly, so later epochs mostly refine the fit to the training points. This is not harmful overfitting, since test loss never rises, but it is wasted effort. The deeper network reached a lower training loss and a slightly *higher* test loss: extra capacity widened the gap.
+
+**Why the gap is large here: extrapolation.** Gaussian inputs put some test points in the tails, where there were few or no training points. A ReLU network is piecewise linear, so beyond its data it continues in straight lines, while a quadratic keeps curving upward. Errors there dominate the test MSE. Neural networks interpolate well and extrapolate poorly; cover the input range you care about with training data.
+
+*Related:* [[Activation Functions]], [[Loss Functions]], [[Metrics and Model Evaluation]], [[Loss Curve Plotting Snippets]]
