@@ -5,6 +5,9 @@ draft: false
 ---
 Map of Contents. LLM-based agents: how they remember, how they are evaluated, and how they interact in real time. Built on [[Large Language Models]] and [[Reinforcement Learning]].
 
+### Reasoning & Acting
+- [[ReAct]] - Interleaving thoughts, tool actions, and observations in a loop; results on QA, fact checking, ALFWorld, and WebShop.
+
 ### Memory & State
 - [[Context Graphs]] - Memory graphs, workflow state machines, and change graphs for agents, with a healthcare example.
 

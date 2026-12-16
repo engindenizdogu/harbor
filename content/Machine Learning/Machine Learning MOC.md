@@ -15,12 +15,14 @@ Core vocabulary, problem types, and evaluation, located in the `Foundations/` di
 - [[Probability Calibration]] - Reliability diagrams, Brier score, Platt and isotonic calibration, and why AUC does not imply good probabilities.
 - [[Clustering Evaluation Metrics]] - Purity, Rand Index, Adjusted Rand Index, NMI, and silhouette for judging clusters.
 - [[Loss Functions]] - How models measure error: MSE, cross-entropy, and other losses such as focal, Dice, triplet, InfoNCE, CTC, and GAN losses.
+- [[Contrastive Learning with Noisy Triplet Comparisons]] - Learning a linear metric from triplet comparisons, PAC learning, noise models, and a Massart-noise algorithm.
 - [[Regularization]] - L1/L2/Elastic Net, why lasso gives sparsity, coefficient paths, tuning, and regularization in logistic regression and beyond.
 - [[Exploratory Data Analysis]] - The crucial first step of inspecting and understanding your data.
 - [[Feature Selection Methods]] - Why select features; filter, wrapper, and embedded methods; evaluating selections (stability); scaling to big data with Spark.
 - [[Feature Importance Methods]] - Coefficients, impurity, permutation importance, and SHAP, with when each misleads.
 - [[Scaling Techniques]] - Methods for normalization and when to use them.
 - [[AI Open-Ended Questions]] - Open-ended concept and application questions on Transformers, pre-training, reinforcement learning, and learning from human feedback.
+- [[AI Alignment Problems]] - Reward hacking, Goodhart's Law, the myth of the singular human, and capability vs. alignment.
 
 ## Math for Machine Learning
 Mathematical foundations, located in the `Math/` directory.
@@ -84,9 +86,11 @@ Neural network fundamentals and architectures, located in the `Deep Learning/` d
 - [[R-CNN Family]] - Detection before YOLO: sliding windows, Viola-Jones, HOG and DPM, then R-CNN, SPPnet, Fast and Faster R-CNN, and Mask R-CNN.
 - [[Object Detection]] - Boxes, anchors, two-stage vs. one-stage vs. Transformer detectors, label assignment, NMS, and mAP.
 - [[YOLO]] - One-pass real-time detection: the grid formulation and loss, versions from v1 to YOLO26, and practical use.
+- [[Fully Convolutional Networks]] - Networks with no fully connected layers: why any input size works, stride and channel caveats, and batching variable image sizes.
 - [[Semantic Segmentation]] - Per-pixel classification: FCN, encoder-decoders, dilated convolution and DeepLab, Transformers, training, mIoU, and datasets.
 - [[U-Net]] - The encoder-decoder with skip connections: architecture, design choices, variants, and a worked foreground-segmentation example.
 - [[Autoencoders]] - Bottleneck architectures, reconstruction loss, and latent spaces.
+- [[Mixture of Experts]] - Sparsely-gated MoE: noisy top-k gating, load-balancing losses, systems tricks, and scaling results.
 - [[Graph Neural Networks]] - Message passing over graphs: GCN, GraphSAGE, GAT, and tasks such as node classification and link prediction. Related: [[Centrality Measures]].
 - [[GPU Performance and Kernels]] - What a GPU kernel is, compute vs. memory-bandwidth vs. overhead bottlenecks, arithmetic intensity, and operator fusion. Related: [[KV Cache]].
 - [[Keras vs. PyTorch vs. TensorFlow]] - Framework comparison.

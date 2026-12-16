@@ -39,7 +39,7 @@ $\begin{pmatrix} R & \mathbf t \\ \mathbf 0^\top & 1 \end{pmatrix}$.
 
 ### 2. Perspective becomes linear
 
-Perspective projection divides by depth, which is not a linear operation. In homogeneous coordinates the division is **deferred**: the matrix multiplication stays linear, and you divide by the last entry at the end. That is how a homography ([[Homographies and Perspective Warping]]) or a camera projection maps points while keeping the algebra to a single matrix product.
+Perspective projection divides by depth, which is not a linear operation. In homogeneous coordinates the division is **deferred**: the matrix multiplication stays linear, and you divide by the last entry at the end. The last entry is the pending scale factor, so a 1 means the point has already been divided. That is how a homography ([[Homographies and Perspective Warping]]) or a camera projection maps points while keeping the algebra to a single matrix product.
 
 ### 3. Points at infinity
 

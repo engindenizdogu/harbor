@@ -37,6 +37,22 @@ flowchart LR
 
 *AKAZE found 9990 keypoints in photo 1 and 13128 in photo 2. The 2500 strongest are drawn. They gather on textured areas such as foliage, building edges and pavement, and are absent from empty sky.*
 
+### How many keypoints?
+
+A homography has 8 degrees of freedom and each match gives 2 equations, so **4 correct matches** are the minimum. Both extremes hurt:
+
+| Too many (e.g. 10,000 per image) | Too few (e.g. 10 per image) |
+| -------------------------------- | --------------------------- |
+| Brute-force matching is quadratic: $10^4 \times 10^4 = 10^8$ distances between 128-D descriptors | Only a few land in the overlap, which is often just 20 to 40% of the image, possibly fewer than 4 |
+| The extra keypoints are weaker and less repeatable, so the inlier ratio $w$ drops | The strongest few in one image are often not the strongest few in the other |
+| Denser descriptors make the ratio test reject more, especially on repetitive structure | No redundancy for RANSAC consensus, so a wrong match can go undetected |
+| | Clustered or nearly collinear points give an ill-conditioned homography that extrapolates badly, which shows as seam misalignment |
+| | No averaging of localization noise |
+
+A lower inlier ratio is expensive because the number of RANSAC trials $N = \dfrac{\log(1 - p)}{\log(1 - w^4)}$ grows sharply as $w$ falls ([[RANSAC]]). **Example** with $p = 0.99$: $w = 0.5$ needs about 72 trials, while $w = 0.2$ needs about 2,900.
+
+In practice, keep about **500 to 2,000 keypoints per image**, chosen to be **spatially uniform**: grid quotas, or **adaptive non-maximal suppression (ANMS)**, which keeps the points that are the strongest within the largest radius so that strong keypoints in one textured patch do not crowd out the rest of the image ([[Non-Maximum Suppression]]). Then match with the ratio test, run RANSAC, and refine the homography by least squares on the inliers.
+
 ## Step 2: Putative Matches
 
 Each keypoint is matched to its nearest neighbour in the other image's descriptors and kept only if it passes the ratio test (a ratio of 0.8 here). That left **2581 putative matches**.
@@ -118,7 +134,7 @@ A harder pair of photographs, taken in direct sun with a lot of foliage:
 - **Visible seams:** if the photos differ in exposure the boundary shows, as in the result above. Practical stitchers equalize exposure and **blend** across the overlap (feathering, or multi-band blending with a Laplacian pyramid: [[Image Pyramids]]).
 - **Accumulated error:** stitching many photos in sequence compounds small homography errors, which is why full systems refine all images together (bundle adjustment).
 
-*Sources: the homography chapter of [Foundations of Computer Vision, ch. 41](https://visionbook.mit.edu/homography.html) lists panorama stitching and RANSAC as applications. All figures and counts come from my own runs on sample photographs. The remarks on blending and bundle adjustment are from my own knowledge (the classic system is Brown and Lowe, Automatic Panoramic Image Stitching using Invariant Features, IJCV 2007).*
+*Sources: the homography chapter of [Foundations of Computer Vision, ch. 41](https://visionbook.mit.edu/homography.html) lists panorama stitching and RANSAC as applications. All figures and counts come from my own runs on sample photographs. The remarks on blending and bundle adjustment are from my own knowledge (the classic system is Brown and Lowe, Automatic Panoramic Image Stitching using Invariant Features, IJCV 2007). Keypoint-count trade-offs and ANMS: Brown, Szeliski and Winder, [Multi-Image Matching using Multi-Scale Oriented Patches (2005)](https://www.microsoft.com/en-us/research/publication/multi-image-matching-using-multi-scale-oriented-patches/); [RANSAC (Wikipedia)](https://en.wikipedia.org/wiki/Random_sample_consensus).*
 
 ---
 *Related:* [[Computer Vision MOC]], [[Homographies and Perspective Warping]], [[Feature Matching]], [[RANSAC]], [[Image Stitching Snippets]]

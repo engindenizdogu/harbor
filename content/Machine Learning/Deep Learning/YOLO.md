@@ -43,20 +43,20 @@ Later versions attacked exactly these limits.
 ## Version History
 Versions after v3 come from different groups; the number does not mean a single lineage.
 
-| Version | Year | Authors | Key changes |
-| --- | --- | --- | --- |
-| YOLOv2 / YOLO9000 | 2016 | Redmon, Farhadi | Batch norm, **anchor boxes** with sizes from k-means on the training boxes, Darknet-19, multi-scale training |
-| YOLOv3 | 2018 | Redmon, Farhadi | Darknet-53 with residual blocks, predictions at **3 scales** (FPN-like), independent logistic class outputs |
-| YOLOv4 | 2020 | Bochkovskiy, Wang, Liao | CSPDarknet53, SPP, PANet neck, mosaic augmentation, a systematic "bag of freebies" |
-| YOLOv5 | 2020 | Ultralytics | PyTorch implementation, easy training and export; no paper |
-| YOLOX | 2021 | Megvii | **Anchor-free**, decoupled classification and box heads, SimOTA assignment |
-| YOLOv6 / YOLOv7 | 2022 | Meituan / Wang, Bochkovskiy, Liao | Industrial deployment focus; E-ELAN, re-parameterized blocks |
-| YOLOv8 | 2023 | Ultralytics | Anchor-free, decoupled head; one framework for detection, segmentation, pose and classification |
-| YOLOv9 | 2024 | Wang, Yeh, Liao | Programmable gradient information (PGI) and the GELAN backbone |
-| YOLOv10 | 2024 | Tsinghua | **NMS-free** via consistent dual assignments: a one-to-many head for rich training signal, a one-to-one head for inference |
-| YOLO11 | 2024 | Ultralytics | Refined backbone and attention blocks, fewer parameters for similar accuracy |
-| YOLOv12 | 2025 | Tian, Ye, Doermann | **Attention-centric**: area attention and FlashAttention at CNN-like speed; YOLOv12-N 40.6% COCO mAP at 1.64 ms on a T4 GPU |
-| YOLO26 | 2025-26 | Ultralytics | Native NMS-free end-to-end inference, Distribution Focal Loss removed, aimed at edge and low-power devices; unveiled September 2025, launched January 2026 |
+| Version           | Year    | Authors                           | Key changes                                                                                                                                                |
+| ----------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| YOLOv2 / YOLO9000 | 2016    | Redmon, Farhadi                   | Batch norm, **anchor boxes** with sizes from k-means on the training boxes, Darknet-19, multi-scale training                                               |
+| YOLOv3            | 2018    | Redmon, Farhadi                   | Darknet-53 with residual blocks, predictions at **3 scales** (FPN-like), independent logistic class outputs                                                |
+| YOLOv4            | 2020    | Bochkovskiy, Wang, Liao           | CSPDarknet53, SPP, PANet neck, mosaic augmentation, a systematic "bag of freebies"                                                                         |
+| YOLOv5            | 2020    | Ultralytics                       | PyTorch implementation, easy training and export; no paper                                                                                                 |
+| YOLOX             | 2021    | Megvii                            | **Anchor-free**, decoupled classification and box heads, SimOTA assignment                                                                                 |
+| YOLOv6 / YOLOv7   | 2022    | Meituan / Wang, Bochkovskiy, Liao | Industrial deployment focus; E-ELAN, re-parameterized blocks                                                                                               |
+| YOLOv8            | 2023    | Ultralytics                       | Anchor-free, decoupled head; one framework for detection, segmentation, pose and classification                                                            |
+| YOLOv9            | 2024    | Wang, Yeh, Liao                   | Programmable gradient information (PGI) and the GELAN backbone                                                                                             |
+| YOLOv10           | 2024    | Tsinghua                          | **NMS-free** via consistent dual assignments: a one-to-many head for rich training signal, a one-to-one head for inference                                 |
+| YOLO11            | 2024    | Ultralytics                       | Refined backbone and attention blocks, fewer parameters for similar accuracy                                                                               |
+| YOLOv12           | 2025    | Tian, Ye, Doermann                | **Attention-centric**: area attention and FlashAttention at CNN-like speed; YOLOv12-N 40.6% COCO mAP at 1.64 ms on a T4 GPU                                |
+| YOLO26            | 2025-26 | Ultralytics                       | Native NMS-free end-to-end inference, Distribution Focal Loss removed, aimed at edge and low-power devices; unveiled September 2025, launched January 2026 |
 
 ## Anatomy of a Modern YOLO
 - **Backbone:** a CNN (CSP-style blocks in most versions, attention in v12) that extracts features at strides 8, 16 and 32.

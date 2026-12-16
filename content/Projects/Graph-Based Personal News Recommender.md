@@ -8,59 +8,74 @@ tags:
   - nlp
 draft: false
 ---
-> A personal news digest that turns a reader's chosen RSS feeds into a knowledge graph of items, sources and entities, then learns from the reader's own ratings which new items are worth reading.
+> A personal news feed (personal-news) that links articles from 37 RSS feeds into a graph of sources, topics and LLM-extracted entities, then tests whether graph neural networks predict what one reader wants to read better than models that see each article on its own.
 
 ## Quick Facts
-- **Context:** EM 626 AI and ML for Systems, Fall 2026 course project (Stevens Institute of Technology), solo. In progress: midterm presented November 9, 2026; final presentation December 14, 2026.
-- **Tech Stack:** **Python 3.12** with **uv**, **feedparser**, **trafilatura**, LLM entity extraction (**GLM 5.3 Flash via OpenRouter**), **PyTorch Geometric** `HeteroData`, **NetworkX**, pandas, matplotlib, pytest; planned **sentence-transformers** embeddings, GCN/GraphSAGE, HGT/TransformerConv, scikit-learn baselines, Streamlit rating form
-- **Links:** [GitHub Repo](https://github.com/engindenizdogu/personal-news)
+- **Context:** EM 626 AI and ML for Systems, Fall 2026 course project (Stevens Institute of Technology), solo. Submitted December 13, 2026; final presentation December 14, 2026.
+- **Tech Stack:** **Python 3.12** with **uv**, feedparser, trafilatura, **GLM 5.3 Flash via OpenRouter** (entity extraction), OpenRouter **decision models** (topics and persona labels), **sentence-transformers** (ModernBERT embed, 768-d), **PyTorch Geometric** (GCN, TransformerConv), **scikit-learn**, NetworkX, spaCy (comparison), **Streamlit** (feed app and results dashboard), pytest
+- **Links:** [GitHub Repo](https://github.com/engindenizdogu/personal-news) | [Project Report (PDF)](https://github.com/engindenizdogu/personal-news/blob/master/report/edogu_EM626%20Project%20Report.pdf) | [Final Presentation (PDF)](https://github.com/engindenizdogu/personal-news/blob/master/docs/Final%20Presentation_edogu.pdf)
 
 ## Overview and Problem
-Feed readers such as Inoreader, NewsBlur and rss.app solve collection, but the reader still has to filter hundreds of items by hand or maintain manual filters. The project builds a recommender that sorts incoming items into **More like this**, **Neutral** and **Less like this**, using only the reader's own ratings, with no profile or personal data. The research question is whether graph structure (items linked through shared entities, topics and sources) improves relevance prediction over item text alone. Background: [[Graph Neural Networks]].
+Feed readers solve collection, but most of what 37 feeds publish is not worth reading, and filtering by hand does not scale. The project builds a feed that sorts new articles into **More like this**, **Neutral** and **Show less** from the reader's own preferences, with no profile or personal data. The research question: do the links between articles (shared entities, topics, sources and similar text) help predict what the reader wants, compared with models that look at each article alone? Background: [[Graph Neural Networks]].
 
 ```mermaid
 flowchart LR
-    A["Sources<br/>9 RSS feeds"] --> B["Collect"]
-    B --> C{{"Enrich (LLM)<br/>topics, entities"}}
-    B --> D["Embed<br/>title + summary"]
-    B --> R["Rate<br/>reader"]
-    C --> G["Build graph<br/>items, sources,<br/>topics, entities"]
+    A["37 RSS feeds<br/>1,986 articles"] --> B["Collect and<br/>extract text"]
+    B --> C{{"Entities (LLM)<br/>topics (decision model)"}}
+    B --> D["Embed<br/>title + text"]
+    P["Persona<br/>(written description)"] --> L{{"Persona labels<br/>(decision model)"}}
+    B --> L
+    C --> G["Graph: items, sources,<br/>topics, entities, similar"]
     D --> G
-    G --> M["Train<br/>GCN vs. graph Transformer<br/>vs. non-graph baselines"]
-    R -->|labels| M
-    M --> E["Evaluate<br/>macro-F1, PR-AUC"]
-    E --> N{{"Digest note"}}
-    N -.->|feedback| R
+    G --> M["11 models x 5 seeds<br/>baselines, MLP, GCN,<br/>TransformerConv"]
+    L -->|train| M
+    R["Reader ratings"] -->|test| M
+    M --> F["Feed app<br/>v1 vs. v2"]
+    F -.->|new ratings| R
 ```
-*Hexagons are LLM calls; rectangles are code or the reader.*
+*Hexagons are LLM or decision-model calls; the persona labels train the models and only the reader's own ratings test them.*
+
+![[personal-news-feed-app.png]]
+*The feed app: new articles ranked by the current model, each card saying why it may be relevant (its topics, a similar article the reader liked, entities in liked articles), with Show less, Neutral and More like this buttons. Ratings train the next model version.*
 
 ## What I Built
-Status as of the midterm (November 2026), as modules in `src/pnews/`:
-- **Engineered** an idempotent feed collector (`pnews.collect`) over 9 hand-picked feeds (OpenAI News, The Pragmatic Engineer, Stripe, Cloudflare, Google DeepMind, BBC News US and Canada, Coding Horror, Nature, HackerNoon). Each item is keyed by a 16-character hash of its normalized URL, the ID every later stage uses. About 1,500 items were fetched; filtering to items published in 2026 or later left **824**.
-- **Implemented** polite article extraction (`pnews.content`) with trafilatura: respects `robots.txt`, one request per host per second, 20 s timeout, 5 MB page cap, and an explicit status per item (`ok`, `too_short`, `robots_disallowed`, and others). A 45-item sample (5 per source) feeds the midterm graph.
-- **Built** validated LLM entity extraction (`pnews.enrich`) for organizations, people, products and locations: temperature 0, fixed seed, JSON mode, input capped at 2,500 words. Code checks reject invalid JSON (one retry, then a fallback), drop any entity whose mention does not appear in the text as a whole word, and merge aliases. Every answer is cached by input hash, so re-runs and rule changes cost no new API calls. Total cost: about **$0.016 for 45 items** (about $0.0004 per item).
-- **Constructed** a deterministic heterogeneous graph (`pnews.graph`) saved as PyG `HeteroData`, with statistics tables, figures, and a GEXF export for browsing in Gephi. A statistics notebook adds centrality, a source-homophily permutation test, and chi-square tests.
-- **Documented** prompts, LLM-generated versus handwritten components, and a validation log of test inputs, expected versus actual output, and fixes, as the course requires.
+- **Engineered** a daily, idempotent collector over **37 feeds** (AI labs, engineering blogs, science, world news, history and philosophy), frozen on November 27, 2026 at **1,986 articles**, with polite text extraction (robots.txt, one request per host per second, explicit status per item). Within each source, the oldest 60% of articles train, the next 15% validate and the newest 25% test, so every model is tested on articles newer than any it learned from.
+- **Implemented** validated LLM entity extraction (people, organizations, products, places; temperature 0, fixed seed, JSON mode) and topic tagging with a **decision model** that returns probabilities over a frozen list of **29 topics**, so it cannot invent one. Code checks the format, drops any entity not found in the article text, merges aliases and strips page boilerplate; every answer is cached by input hash, at about **$0.0004 per item**.
+- **Labeled** training data without hand-rating thousands of articles: a decision model reads a written **persona** of the reader with each article and predicts the rating. Persona labels train the models; the reader rated all **364 test articles** (median 4.7 s each), and only those ratings score them.
+- **Built** a heterogeneous graph of **4,013 nodes** (1,439 articles, 37 sources, 29 topics, 2,508 entities shared by two or more articles) and **22,296 edges** (13,351 mentions, 2,644 topic, 1,439 source, 4,862 similar-text links to up to 5 neighbors above cosine 0.75), in one connected component where no article is isolated.
+- **Trained** **11 models x 5 seeds** on the same features (768-d text embeddings, source, topics): a source-only guess, logistic regression, random forests and gradient-boosted trees, label propagation, an MLP (the graph networks without the graph), **GCN** and **TransformerConv**, with settings and thresholds chosen on validation and the test set scored once.
+- **Delivered** a Streamlit **feed app** that ranks articles collected after the freeze, explains each pick, retrains a new model version from the reader's ratings, and compares versions by interleaving their picks; plus a results dashboard where one command (`run_all.py`) reruns all **16 stages** from cached model answers in about 8 minutes with no API key, ending with **20 of 20 outputs identical** to the shipped ones. Covered by **189 pytest tests**.
 
-![[personal-news-graph-v0.png]]
-*Graph v0: blue circles are items, orange squares are sources, green triangles are entities shared by two or more items.*
-
-Planned for the final phase:
-- **Scale** to about 25 sources and 1,000 items; freeze a list of about 30 topics from free-form LLM tags and add topic nodes and optional item-to-item similarity edges.
-- **Label** items through a Streamlit rating form that shows only title, source and summary, in random order, with timestamps.
-- **Train** GCN or GraphSAGE and HGT or TransformerConv on embedded item nodes against logistic regression, random forest, gradient-boosted trees and label propagation, with ablations by edge type and attention-based explanations.
-- **Generate** a plain-English digest note drafted by an LLM from model outputs only and checked claim by claim.
+![[personal-news-feed-graph.jpg]]
+*The final graph: articles colored by the reader's rating, with sources (orange), topics (purple) and entities in five or more articles (gold). Tech and AI sources gather in the lower half; world news, science and the humanities in the upper half.*
 
 ## Key Results and Impact
-- Achieved a reproducible pipeline from raw feeds to a graph of **780 nodes** (45 items, 9 sources, 726 entities) and **902 edges** (45 item-to-source, 857 item-to-entity) at negligible LLM cost.
-- Measured graph sparsity as the main early risk: **90% of entities** (654 of 726) appear in one item only, and only 2.5% of person entities appear in two or more. The median item mentions 12 entities.
-- Showed the graph still connects most items: **164 item pairs** share at least one entity (107 across different sources), 39 of 45 items have such a link, and the largest linked group holds 37 items. Cross-source links come mostly from a few hubs: United States (10 items, 5 sources), OpenAI (9), Stripe (7), and Anthropic, Cloudflare and Meta (6 each).
-- Planned evaluation: **macro-F1 and PR-AUC** (relevant items are rare) on a time-based train/validation/test split, reported as mean and standard deviation over 5+ seeds.
+- Answered the research question honestly: against the reader's ratings (chance PR-AUC 0.27), no model beat the persona labels it learned from (**0.60**). The best was a **random forest on text, source and topics (PR-AUC 0.506)**; GCN reached 0.485 and TransformerConv 0.419.
+- Showed the graph helps the same network: **GCN beat the MLP (0.485 vs. 0.434)**, and against the persona labels GCN scored highest of all 11 models (PR-AUC 0.822), so the graph models imitate their teacher best but the teacher caps them.
+- Measured the ceiling: persona labels agree with the reader on 72% of binary decisions but only at Cohen's kappa **0.29** (0.16 over three classes); the persona over-recommended some sources and missed others.
+
+![[personal-news-results-prauc.png]]
+*Test PR-AUC of the 11 models over 5 seeds, against the reader's ratings (blue) and against the persona labels they were trained on (orange).*
+
+- Proved a little personal labeling goes a long way: **v2**, a random forest retrained with 460 of the reader's own ratings (weighted 10x), lifted the share of shown articles the reader liked to **53%, against 26% for v1 and 11% for random picks** in the same round (one reader, interleaved; sign test p = 0.099, so a promising sign rather than a significant result).
+
+![[personal-news-feed-versions.png]]
+*Feed app: share of shown articles the reader liked, per round, for v1, v2 and random picks.*
+
+- Validated the LLM entities by hand: on 371 sampled entities, **98.1% precision** (91.6% fully correct). On 20 articles checked for recall, the LLM reached 99.0% precision and 90.1% recall, against **57.8% and 76.6% for spaCy**.
+- Opened the graph models up: TransformerConv's last layer gives **39% of its attention to the source**, which is only 7.6% of an article's edges, and its first layer leans on similar articles (38%).
+
+![[personal-news-dashboard.png]]
+*The results dashboard's Overview page: the project's numbers and the pipeline from collecting articles to testing the models.*
 
 ## Core Learnings
-- Entity graphs from news are sparse and long-tailed: most people and products appear once, so higher-level nodes (topics, organizations) and alias merging matter more than extraction volume.
-- Cheap LLMs work for structured extraction when code enforces the contract: schema checks, a mention-in-text check against hallucinated entities, and an input-hash cache for reproducibility.
-- Leakage control drives the design: features never include ratings, the topic list comes from item text only, and splits follow publish time so the model never trains on newer stories than it predicts.
+- A model trained on proxy labels is only as good as the proxy: the persona labeler set the ceiling, so measuring its agreement with the real reader first would have shown the limit before training 11 models.
+- Graph structure helps a neural network that would otherwise see each article alone (GCN over MLP), but a strong tabular baseline on good text embeddings is hard to beat on a small dataset.
+- A small amount of the target signal beats a large amount of proxy signal: a few hundred real ratings doubled the like rate over the persona-trained model.
+- Cheap LLMs work for structured extraction when code enforces the contract, and decision models with fixed answer sets remove invented topics and labels altogether.
+- Entity graphs from news are long-tailed (in an early 45-article sample, 90% of entities appeared once), so topics, similar-text edges and alias merging matter more than extraction volume.
+- Reproducibility is a feature: caching every model answer by input hash makes the whole pipeline rerunnable for free and checkable output by output.
+- Leakage control drives the design: features never include ratings, the topic list comes from article text only, and the split follows publish time within each source.
 
 ---
-*Related:* [[Projects/index|Projects MOC]] | [[Graph Neural Networks]] | [[Automatic Tag Generation and Clustering with LLMs]]
+*Related:* [[Projects/index|Projects MOC]] | [[Graph Neural Networks]] | [[Random Forest]] | [[Automatic Tag Generation and Clustering with LLMs]]

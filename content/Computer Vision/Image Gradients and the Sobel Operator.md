@@ -15,7 +15,7 @@ $$
 
 - **Magnitude** says how strong the edge is.
 - **Direction** $\theta$ points across the edge, perpendicular to it.
-- A cheaper approximation of the magnitude is $|G_x| + |G_y|$.
+- A cheaper approximation of the magnitude is $|G_x| + |G_y|$ (the L1 norm). It overweights diagonal edges by up to $\sqrt{2}$: $G_x = G_y = 10$ gives 20 instead of 14.1.
 
 On discrete images derivatives are **finite differences**, which are computed by correlating the image with a small kernel ([[Cross-Correlation and Convolution]]).
 
@@ -60,13 +60,26 @@ Smoothing and derivative filters are two different kinds of filter:
 | Flat region | Unchanged | Zero response |
 | Effect on noise | Reduces it | Amplifies it |
 
-Because convolution is associative, Gaussian smoothing followed by a derivative equals one filter, the **derivative of a Gaussian**. Border handling matters too: zero padding produces a false bright frame ([[Image Borders and Padding]]).
+Border handling matters too: zero padding produces a false bright frame ([[Image Borders and Padding]]).
+
+### The derivative of a Gaussian
+
+Differentiation is itself a convolution with a derivative kernel $D$, and convolution is associative, so smoothing then differentiating collapses into **one filter**:
+
+$$\frac{\partial}{\partial x}(G * I) = D * (G * I) = (D * G) * I = \frac{\partial G}{\partial x} * I$$
+
+- **One convolution** with a precomputed kernel instead of two passes.
+- **Separable:** $\frac{\partial G}{\partial x}(x, y) = G'(x)\,G(y)$, so it runs as two 1D passes.
+- **Analytic:** $G'(x) = -\dfrac{x}{\sigma^2}\,G(x)$.
+- **Sobel is a crude version:** $S_x = [1, 2, 1]^T [-1, 0, 1]$ is a small binomial smoothing combined with a central difference.
+
+The identity is exact in discrete form when the same discrete kernels are used for $G$ and $D$. Sampling the analytic $G'$ directly gives slightly different numbers.
 
 ## From Gradients to Edge Maps
 
 Thresholding the magnitude gives thick edge bands. Thin, connected edges need extra steps, as in the [[Canny Edge Detector]]: smoothing, gradient, **non-maximum suppression** across the edge direction ([[Non-Maximum Suppression]]), and hysteresis thresholding.
 
-*Source: [Sobel operator (Wikipedia)](https://en.wikipedia.org/wiki/Sobel_operator).*
+*Sources: [Sobel operator (Wikipedia)](https://en.wikipedia.org/wiki/Sobel_operator); [Canny edge detector (Wikipedia)](https://en.wikipedia.org/wiki/Canny_edge_detector).*
 
 ---
 *Related:* [[Computer Vision MOC]], [[Harris Corner Detector]], [[Cross-Correlation and Convolution]], [[Corner Detection Snippets]]

@@ -79,7 +79,7 @@ For every ground-truth box, training must decide which predictions are "positive
 The loss sums a **classification** term (cross-entropy or focal), a **box** term (L1, smooth L1, or an IoU-based loss such as GIoU, DIoU or CIoU, which stay informative when boxes do not overlap), and often an **objectness** or quality term.
 
 ## Inference: Removing Duplicates
-Dense detectors fire many overlapping boxes per object. Standard **NMS** keeps the highest-scoring box and removes others of the same class whose IoU with it exceeds a threshold (often 0.45 to 0.7), then repeats. Soft-NMS lowers neighbours' scores instead of deleting them, which helps in crowds. NMS-free designs (DETR, YOLOv10, YOLO26) avoid it, which simplifies deployment and makes latency predictable.
+Dense detectors fire many overlapping boxes per object. Standard **NMS** keeps the highest-scoring box and removes others of the same class whose IoU with it exceeds a threshold (often 0.45 to 0.7), then repeats. Soft-NMS lowers neighbours' scores instead of deleting them, which helps in crowds, and class-agnostic NMS removes two different labels on one object. A step-by-step worked example and more variants are in [[Non-Maximum Suppression]]. NMS-free designs (DETR, YOLOv10, YOLO26) avoid it, which simplifies deployment and makes latency predictable.
 
 ## Evaluation: Average Precision
 1. For one class, sort all detections by confidence.

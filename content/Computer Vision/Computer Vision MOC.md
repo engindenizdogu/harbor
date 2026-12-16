@@ -16,18 +16,18 @@ Map of Contents. Classical image analysis built from first principles: pixels an
 - [[Linear Shift-Invariant Filters]] - Linearity and shift invariance, why LSI means convolution, which filters qualify, and the consequences (separability, cascades).
 - [[Image Borders and Padding]] - Zero, replicate, and reflect padding, and the false edges zero padding creates.
 - [[Gaussian Filtering and Convolution]] - Gaussian kernels, box filters, normalization, and zero-mean kernels.
-- [[Image Sharpening]] - Unsharp masking: adding back the detail, the one-kernel form, and why it amplifies noise.
+- [[Image Sharpening]] - Low-pass vs. high-pass filtering, unsharp masking and its one-kernel form, hybrid images, and why sharpening amplifies noise.
 - [[Median Filter]] - A non-linear filter for salt-and-pepper noise, its limits, and how independent masks make the real corruption exceed the label.
-- [[Image Gradients and the Sobel Operator]] - Gradient magnitude and direction, which kernel finds which edge, why differences amplify noise, and smoothing first.
-- [[Canny Edge Detector]] - Smoothing, gradient, non-maximum suppression across the edge, and hysteresis thresholding.
+- [[Image Gradients and the Sobel Operator]] - Gradient magnitude and direction, which kernel finds which edge, why differences amplify noise, and the derivative of a Gaussian.
+- [[Canny Edge Detector]] - Smoothing, gradient, non-maximum suppression across the edge, hysteresis as a flood fill, and a worked example.
 
 ## Feature Detection
-- [[Harris Corner Detector]] - Structure tensor, the response function, thresholds, and border artifacts.
-- [[Non-Maximum Suppression]] - Keeping one detection per object, on score maps, corner maps, and bounding boxes.
+- [[Harris Corner Detector]] - Structure tensor from a Taylor expansion, why the window matters, the response function, a worked example, and thresholds.
+- [[Non-Maximum Suppression]] - Keeping one detection per object, on score maps, corner maps, and bounding boxes, with a worked box example and variants (Soft-NMS, NMS-free).
 
 ## Local Features
-- [[Scale Space and Difference of Gaussians]] - Scale space, blob detection, DoG as an approximate normalized Laplacian, and octaves.
-- [[SIFT]] - Scale- and rotation-invariant keypoints: DoG extrema, localization, orientation, and the 128-D descriptor.
+- [[Scale Space and Difference of Gaussians]] - Scale space and the heat equation, blob detection with second derivatives, DoG as an approximate normalized Laplacian, and octaves.
+- [[SIFT]] - Scale- and rotation-invariant keypoints: DoG extrema, localization, orientation, the 128-D descriptor, what makes a good feature, and alternatives.
 - [[AKAZE and Binary Descriptors]] - Nonlinear scale space, binary descriptors, Hamming distance, and why the ratio-test thresholds differ.
 - [[Feature Matching]] - Nearest-neighbour descriptor matching, the ratio test, and RANSAC verification.
 
@@ -40,20 +40,22 @@ Map of Contents. Classical image analysis built from first principles: pixels an
 - [[Homogeneous Coordinates]] - Why a point gets an extra coordinate: translation as a matrix, deferred perspective division, points at infinity, and lines as cross products.
 - [[Image Warping]] - Homogeneous coordinates, translation, rotation, scaling, shear, affine maps, and forward vs. inverse warping.
 - [[Homographies and Perspective Warping]] - Perspective transforms, the DLT estimate from 4 point pairs, rectification, and when a homography is exact.
-- [[Image Stitching]] - Matching, RANSAC homography, canvas sizing, warping and compositing, and why stitching fails.
+- [[Image Stitching]] - How many keypoints, matching, RANSAC homography, canvas sizing, warping and compositing, and why stitching fails.
 - [[Cylindrical Warping]] - Projecting onto a cylinder for panoramas, the mapping formulas, and choosing the focal length.
 
 ## Camera Geometry
 - [[Pinhole Camera and Perspective Projection]] - Why a pinhole, the projection formula, vanishing points and lines, the horizon, and fronto-parallel planes.
 - [[Camera Projection Matrix]] - Intrinsics, extrinsics, $P = K[R \mid t]$, a worked pixel example, the camera center as a null space, and calibration.
+- [[Lens Distortion]] - Optical vs. perspective distortion, field of view by focal length, barrel and pincushion, and the radial distortion model.
 
 ## Motion
-- [[Optical Flow and Lucas-Kanade]] - Brightness constancy, the aperture problem, the windowed least-squares solution, and when it fails.
+- [[Optical Flow and Lucas-Kanade]] - Brightness constancy, the small-motion limit vs. the aperture problem, Lucas-Kanade, Horn-Schunck, and handling large motions.
 
 ## Resolution and Scale
 - [[Aliasing and Downsampling]] - Why a low-pass filter must come before subsampling.
 - [[Image Interpolation]] - Linear, bilinear, and bicubic interpolation, inverse mapping for resizing, and demosaicing a Bayer sensor.
 - [[Image Pyramids]] - Gaussian and Laplacian pyramids, REDUCE and EXPAND, and uses from search to blending.
+- [[Face Detection]] - Searching a fixed-size detector over an image pyramid, merging with NMS, and fast multi-scale detection on phones.
 
 ## Segmentation
 - [[Image Segmentation]] - Semantic, instance, panoptic and promptable segmentation; classical methods (Otsu, watershed, k-means, SLIC, graph cuts, GrabCut, active contours) and the deep-learning models that replaced them.

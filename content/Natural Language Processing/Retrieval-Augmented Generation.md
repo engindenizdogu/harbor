@@ -16,6 +16,40 @@ Lewis et al. (2020) combined two memories:
 
 The paper compared conditioning on the **same** retrieved passages for the whole output against using **different** passages for each generated token. It reported state-of-the-art results on open-domain question answering and more specific, diverse and factual generation than models using only parametric memory.
 
+### Components in detail
+
+- **Parametric memory** is the weights of a BART-large generator. **Non-parametric memory** is a dense index of about 21M 100-word Wikipedia passages (December 2018 dump) stored in FAISS with HNSW search. "Non-parametric" describes *where* the knowledge lives (explicit stored text), not whether a component is trained.
+- **Retriever:** Dense Passage Retrieval (DPR), a BERT-base bi-encoder already trained with supervision on Natural Questions and TriviaQA. It scores passages with $p(z \mid x) \propto \exp\big(d(z)^\top q(x)\big)$ and keeps the top $K$.
+- **What gets trained:** only the query encoder $q$ and the generator. The document encoder $d$ and the index stay frozen, because changing $d$ would force re-encoding all 21M passages.
+
+### Training without retrieval labels
+
+There is no supervision telling the retriever which passage is right. The retrieved document $z$ is treated as a **latent variable** and the model minimizes the negative marginal log-likelihood
+
+$$-\log \sum_{z \in \text{top-}K} p(z \mid x)\, p(y \mid x, z)$$
+
+Passages that make the target answer likely get their retrieval probability pushed up. Only the top-$K$ passages receive gradient; the maximum inner product search itself is not differentiable.
+
+### RAG-Sequence vs. RAG-Token
+
+| | RAG-Sequence | RAG-Token |
+| --- | --- | --- |
+| Marginalization | Once per output: $p(y \mid x) \approx \sum_z p(z \mid x)\, p(y \mid x, z)$ | Per token; each token can draw on a different passage |
+| Decoding | One beam search per passage, pool candidates, score each candidate under every passage, output the best marginal | Standard beam search |
+| Strength | Short factual answers | Outputs that mix facts from several passages (e.g. Jeopardy question generation) |
+
+In RAG-Sequence the generator always sees the input plus **one** passage at a time; there is no fusion pass. *Thorough decoding* runs extra forward passes to score candidates that did not appear in a passage's beam; *Fast decoding* treats those scores as roughly zero. Fusion-in-Decoder (Izacard and Grave) later fed all passages into the decoder jointly.
+
+### Findings
+
+- State of the art on open-domain QA without an extractive reader or re-ranker, with about 626M trainable parameters, far ahead of a closed-book T5-large.
+- **Index hot-swap:** replacing the 2018 Wikipedia index with a 2016 one changed answers about world leaders without retraining. Accuracy on mismatched index years fell to 4-12%. This works only inside the trained domain: the new index must be encoded with the same frozen document encoder and look like the training text. The paper did not test an unrelated domain, so hot-swapping is not domain adaptation.
+- BM25 beat dense retrieval on the entity-centric FEVER fact-verification task.
+- **Failure modes:** *retrieval collapse* on story generation (the retriever returns the same passages for every input and the generator learns to ignore them); a "null document" mechanism was tried and dropped.
+- **Future work named by the authors:** pre-train retriever and generator jointly from scratch with a self-supervised objective, instead of joining a separately pre-trained BART and a supervised DPR only at fine-tuning. The obstacle is re-indexing cost whenever the document encoder changes. REALM did retrieval-augmented pre-training for masked LMs; Atlas (2022) did it for a sequence-to-sequence generator.
+
+*Sources: [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401); [Dense Passage Retrieval for Open-Domain Question Answering](https://arxiv.org/abs/2004.04906)*. Related: [[ReAct]] (retrieval through explicit tool calls instead of a learned retriever).
+
 ## Baseline RAG Pipeline
 
 ```mermaid

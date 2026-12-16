@@ -10,7 +10,7 @@ To label a pixel correctly a network needs **context** (a grey patch is "road" o
 
 ## Architectures
 ### Fully Convolutional Networks (FCN, 2015)
-Long, Shelhamer and Darrell took an ImageNet classifier (see [[Convolutional Neural Networks]]), replaced its fully connected layers with convolutions so it outputs a coarse score map instead of one vector, and **upsampled** the map back to input size. FCN-8s fused predictions from earlier, finer layers (strides 16 and 8) with the coarse stride-32 output, the first form of skip connection for segmentation. It established end-to-end, per-pixel training on any image size.
+Long, Shelhamer and Darrell took an ImageNet classifier (see [[Convolutional Neural Networks]]), replaced its fully connected layers with convolutions so it outputs a coarse score map instead of one vector, and **upsampled** the map back to input size. FCN-8s fused predictions from earlier, finer layers (strides 16 and 8) with the coarse stride-32 output, the first form of skip connection for segmentation. It established end-to-end, per-pixel training on any image size (why that works, and how to batch variable sizes: [[Fully Convolutional Networks]]).
 
 ### Encoder-decoder networks
 An **encoder** downsamples to gather context; a **decoder** upsamples step by step to restore resolution.

@@ -30,9 +30,13 @@ Map of Contents. Learning path from classical text processing to Transformers an
 ## Large Language Models
 - [[Large Language Models]] - Characteristics, scale, and training of LLMs.
 - [[GPT-2 and GPT-3]] - Zero-shot and few-shot in-context learning, and how scale changed the GPT recipe.
+- [[Few-Shot Prompting and Emergent Abilities]] - In-context learning without weight updates, and abilities that appear only at scale (and the metric critique).
+- [[Chain-of-Thought Prompting]] - Reasoning steps before the answer: exemplars, emergence at ~100B parameters, ablations, and error analysis.
 - [[Evolution of Text Generation Models]] - Timeline from rule-based systems to large pre-trained Transformers.
 - [[Retrieval-Augmented Generation]] - Retrieve-then-generate, the baseline RAG pipeline, and GraphRAG for corpus-wide questions.
 - [[KV Cache]] - Storing Key and Value vectors of previous tokens to speed up generation.
+- [[Model Alignment]] - HHH, InstructGPT's SFT, reward model, and PPO pipeline with results, and DPO.
+- [[LLM Jailbreaking]] - Attack families and the EasyJailbreak framework with attack success rates across 10 LLMs.
 - [[LM Benchmarks]] - Coding, reasoning, and general benchmarks for language models.
 
 ---
