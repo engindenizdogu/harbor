@@ -74,7 +74,7 @@
 <p class="contact links"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../">Website</a></p>
 
 <h2>Summary</h2>
-<p>Data scientist with 3 years of experience in data science and applied machine learning, plus 2 years in enterprise risk consulting. Engineered fraud classification models that contributed to $4M in prevented payments. M.S. in Machine Learning (December 2026). Research experience in long-context LLM execution, retrieval, and semantic caching. Using AI-assisted coding to accelerate prototyping and development.</p>
+<p>Data scientist with 3 years of experience in data science and applied machine learning, plus 2 years in enterprise risk consulting. Engineered fraud classification models that contributed to $4M in prevented payments. M.S. in Machine Learning (December 2026). First author of a paper on query-aware truncation for long LLM inputs, accepted at an AAAI-27 workshop, with research experience in long-context evaluation, retrieval, and semantic caching. Using AI-assisted coding to accelerate prototyping and development.</p>
 
 <h2>Education</h2>
 <div class="entry"><strong>Stevens Institute of Technology, Hoboken, NJ</strong><span class="date">12/2026</span></div>
@@ -137,14 +137,6 @@
   <li>Forecast day-ahead cargo ship and tanker arrivals per 3-hour bin with a Poisson random forest and NOAA tide inputs: MAE of 0.96 ships, 3% below the time-of-day baseline and near the noise floor, beating it in 6 of 7 rolling-origin blocks and on unseen live weeks, with calibrated 80% ranges (94% coverage).</li>
   <li>Designed explainable signal-gap and off-route detectors with learned shutdown spots and shipping lanes; on planted anomalies they caught 95% of 30-minute silences and 78% of 2 km detours, against 0-4% for an isolation forest at the same alert budget; covered by 143 pytest tests.</li>
 </ul>
-<div class="entry"><strong>Budget-Aware Long-Context Execution in LLMs, Advisor: Prof. William Eiers, <a href="https://github.com/adarsh-vatsa/RLMs" target="_blank" rel="noopener noreferrer">GitHub</a></strong><span class="date">06/2026 – Present</span></div>
-<ul>
-  <li>Built a budget-aware long-context pipeline (vLLM, Qwen3.6-35B-A3B) and used it to evaluate what a model should do when its input overflows the context window. At the same token budget, query-aware truncation (retrieving the chunks that match the question and keeping them in source order) raised AA-LCR accuracy from 40% to 64% at a 64K window, level with full context (65%) on 42% fewer input tokens. On MRCR v2 at 262K it raised exact match from 38% to 62%, matching an oracle that always keeps the needed text.</li>
-  <li>Engineered a benchmark-agnostic execution pipeline that counts tokens on the fully rendered request with the served model’s tokenizer and chat template. Inputs that fit go through unchanged; longer ones are cut with middle truncation or rebuilt by query-aware selection: BM25, dense (Qwen3-Embedding-0.6B with FAISS), or reciprocal-rank fusion of the two, with neighbor expansion, fill packing and a per-document floor.</li>
-  <li>Designed lightweight task adapters so AA-LCR, MRCR v2 and LongBench-v2 run through one pipeline, with gold answers kept out of solver inputs. In an earlier prototype, a FAISS semantic answer cache with an LLM equivalence verifier cut token usage by 49% on original and paraphrased LongBench-v2 questions.</li>
-  <li>Showed that the cost of middle truncation grows with how much it cuts. On MRCR v2 conversations of 533K and 1.06M tokens, exact match fell to 27% and 10%; query-aware truncation scored 70% and 63%. On LongBench-v2, where full context beats truncation by only 5.9 points, the gains were not significant. Conditions and the primary comparisons were fixed in a plan before any reported run, with Holm-corrected tests and a hand-audited LLM judge.</li>
-  <li>Automated 93 experimental conditions across a 96 GB RTX PRO 6000 server and a 4x L40S Slurm cluster, using preflight routing reports, dry-run launchers and 264 unit tests.</li>
-</ul>
 <div class="entry"><strong>Automatic Tag Generation and Clustering with LLMs, CS584 NLP Project, <a href="https://github.com/engindenizdogu/octo-knowledge-graph/tree/main" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://github.com/engindenizdogu/octo-knowledge-graph/blob/main/docs/report/CS584_Project_Report.pdf" target="_blank" rel="noopener noreferrer">Report</a></strong><span class="date">01/2026 – 05/2026</span></div>
 <ul>
   <li>Built a GenAI pipeline combining LLM tag generation (OpenAI API), Sentence-Transformers, KeyBERT, TextRank, NLTK, and NetworkX to extract, cluster, and link topics from unstructured documents. Achieved 0.97 weighted topic coherence on a 0-1 scale.</li>
@@ -161,6 +153,14 @@
 </ul>
 
 <h2>Publications</h2>
+<div class="entry"><strong>Query-Aware Truncation and Evidence Recall for Long Inputs</strong><span class="date">12/2026</span></div>
+<ul>
+  <li><strong>E. D. Dogu</strong>, A. Vatsa, and W. Eiers, accepted at the AAAI-27 Workshop on New Frontiers in Information Retrieval (FrontierIR), non-archival. <a href="https://github.com/engindenizdogu/query-aware-truncation" target="_blank" rel="noopener noreferrer">Code and results</a> · <a href="../projects/query-aware-truncation-and-evidence-recall-for-long-inputs">Project page</a></li>
+  <li>Showed that the middle truncation used by long-context benchmarks measures the cut as well as the model, and that query-aware truncation (keeping the chunks that best match the question, in source order) recovers most of its loss at the same token budget: on AA-LCR at a 64K window it scored 64% against 40%, within a point of full context on 42% fewer input tokens, and on a 1.06M-token MRCR v2 conversation 63% against 10%.</li>
+  <li>Built one pipeline in which overflow policies differ only in the text the model sees, with BM25, dense (Qwen3-Embedding, FAISS) and fused rankings, question-blind controls and an oracle, and ran 29 conditions per configuration on AA-LCR, MRCR v2 and LongBench-v2 at 32K to 262K windows with Qwen3.6-35B-A3B and DeepSeek-V4-Flash, thinking off and on, served with vLLM on Slurm GPU clusters.</li>
+  <li>Introduced evidence recall, the share of prompts that keep the evidence, and showed on MRCR v2 that the method falls short of the oracle only when it drops the evidence; middle truncation also hid the gain from thinking (0 to -2 points, against +9 and +15 under the method).</li>
+  <li>Pre-registered 20 primary comparisons with paired randomization tests and Holm correction (13 significant), hand-audited the LLM judge (95% estimated accuracy), and covered the research code with 279 unit tests.</li>
+</ul>
 <div class="entry"><strong>Joulin: Blockchain-based P2P Energy Trading Using Smart Contracts</strong><span class="date">07/2020</span></div>
 <ul>
   <li>B. Perk, C. Bayraktaroğlu, <strong>E. D. Doğu</strong>, F. S. Ali, and Ö. Ökasap, 2020 IEEE Symposium on Computers and Communications (ISCC), Rennes, France, pp. 1–6. <a href="https://ieeexplore.ieee.org/document/9219696" target="_blank" rel="noopener noreferrer">IEEE Xplore</a> · DOI: <a href="https://doi.org/10.1109/ISCC50000.2020.9219696" target="_blank" rel="noopener noreferrer">10.1109/ISCC50000.2020.9219696</a></li>

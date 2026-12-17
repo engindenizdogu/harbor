@@ -6,7 +6,7 @@ tags:
 draft: false
 ---
 ## Projects
-- [[Budget-Aware Long-Context Execution]]
+- [[Query-Aware Truncation and Evidence Recall for Long Inputs]]
 - [[Automatic Tag Generation and Clustering with LLMs]]
 - [[NY Harbor Vessel Traffic Analytics]]
 - [[Graph-Based Personal News Recommender]]
