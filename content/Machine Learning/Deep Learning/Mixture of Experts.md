@@ -9,16 +9,20 @@ A **mixture-of-experts (MoE)** layer contains many sub-networks ("experts") and 
 
 With $n$ feed-forward experts $E_i$ and gate $G$:
 
-$$y = \sum_{i=1}^{n} G(x)_i\, E_i(x)$$
+$$
+y = \sum_{i=1}^{n} G(x)_i\, E_i(x)
+$$
 
 Experts with $G(x)_i = 0$ are not computed. In the paper the layer sits between stacked LSTM layers and is applied to each token separately. Result: more than 1000x the capacity at similar compute.
 
 ## Noisy Top-k Gating
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 H(x)_i &= (x W_g)_i + \mathcal{N}(0, 1) \cdot \text{Softplus}\big((x W_{\text{noise}})_i\big) \\
 G(x) &= \text{Softmax}\big(\text{KeepTopK}(H(x), k)\big)
-\end{aligned}$$
+\end{aligned}
+$$
 
 - **Top-k** gives sparsity: all but $k$ gate values are set to $-\infty$ before the softmax.
 - **Noise** helps load balancing and gives a smooth, differentiable estimate of each expert's load.
