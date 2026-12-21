@@ -6,7 +6,7 @@ draft: false
 > A knowledge distillation case study using EfficientNetB0 to identify overlapping bird calls in noisy field recordings from the Pantanal, mimicking Google's Perch v2 with multi-task learning.
 
 ## Quick Facts
-- **Context:** Kaggle Competition (BirdCLEF 2026), Independent Case Study
+- **Context:** Kaggle Competition (BirdCLEF 2026), Independent Case Study (June 2026)
 - **Tech Stack:** Python, TensorFlow, Keras, EfficientNetB0, Google Colab, Librosa, Google Perch v2
 - **Collaborators:** Engin Deniz Dogu, Gabriel Reynoso Romero
 - **Links:** [Kaggle Notebook](https://www.kaggle.com/code/engindenizdou/birdclef-2026-competition) | [LinkedIn Post](https://www.linkedin.com/posts/engindenizdogu_birdclef-2026-starter-case-study-activity-7470553001930207233-_9US)

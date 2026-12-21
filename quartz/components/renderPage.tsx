@@ -14,6 +14,7 @@ import { GlobalConfiguration } from "../cfg"
 import { i18n } from "../i18n"
 import { styleText } from "util"
 import { resolveFrame } from "./frames"
+import { projectCards } from "./projectCards"
 import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
 
@@ -317,6 +318,9 @@ export function renderPage(
       transform(root, slug, componentData)
     }
   }
+
+  // Show the project lists on the Portfolio page as cards
+  projectCards(root, slug, componentData)
 
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root

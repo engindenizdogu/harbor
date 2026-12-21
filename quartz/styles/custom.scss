@@ -328,12 +328,12 @@ article a:has(> img) {
   }
 }
 
-// Home page: a full-width landing page. No sidebars (the top bar and the
-// domain cards handle navigation); content is centered at a comfortable width.
-// The page body is a two-column grid: the article wrappers use
-// `display: contents`, so the domain cards (in the Markdown) and the graph
-// (rendered after the body, in .page-footer) sit side by side in one row.
-body[data-slug="index"] .page[data-frame="harbor"] > #quartz-body {
+// The explorer sidebar belongs to the knowledge base. The home page and the
+// Portfolio index have no sidebars (the top bar and their cards handle
+// navigation); content is centered at a comfortable width.
+body:is([data-slug="index"], [data-slug="projects/index"])
+  .page[data-frame="harbor"]
+  > #quartz-body {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
@@ -354,7 +354,51 @@ body[data-slug="index"] .page[data-frame="harbor"] > #quartz-body {
     margin-left: auto;
     margin-right: auto;
   }
+}
 
+// Project notes are part of the Portfolio: no explorer either. The left column
+// stays empty and matches the outline's width, so the note itself is centered.
+body[data-slug^="projects/"]:not([data-slug="projects/index"])
+  .page[data-frame="harbor"]
+  > #quartz-body {
+  --side: clamp(200px, 19vw, 280px);
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "grid-topbar grid-topbar grid-topbar"
+    ". grid-center grid-sidebar-right"
+    "grid-footer grid-footer grid-footer";
+
+  & > .sidebar.left {
+    display: none;
+  }
+
+  // One column on smaller screens; cap the width so lines stay readable
+  @media all and not ($desktop) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "grid-topbar"
+      "grid-center"
+      "grid-sidebar-right"
+      "grid-footer";
+
+    & > .center,
+    & > .sidebar.right {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+// Home page body: a two-column grid. The article wrappers use
+// `display: contents`, so the domain cards (in the Markdown) and the graph
+// (rendered after the body, in .page-footer) sit side by side in one row.
+body[data-slug="index"] .page[data-frame="harbor"] > #quartz-body {
   & > .center {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -518,6 +562,10 @@ body[data-slug="index"] .page-footer .graph {
 // Top bar
 // ----------------------------------------------------------------------------
 
+// Below this width the full-size bar no longer fits on one row, so it tightens up
+// (icon-only search, less padding) until phones switch to two rows
+$topbar-compact: "(max-width: 980px)";
+
 .harbor-topbar {
   position: sticky;
   top: 0;
@@ -558,12 +606,20 @@ body[data-slug="index"] .page-footer .graph {
   align-items: center;
   gap: 1rem;
 
+  @media all and ($topbar-compact) {
+    gap: 0.75rem;
+  }
+
   @media all and ($mobile) {
     grid-template-columns: 1fr auto;
     grid-template-areas:
       "brand actions"
       "nav nav";
-    row-gap: 0.6rem;
+    gap: 0.6rem 1rem;
+  }
+
+  @media all and (max-width: 480px) {
+    column-gap: 0.5rem;
   }
 }
 
@@ -581,6 +637,10 @@ body[data-slug="index"] .page-footer .graph {
 
   &:hover {
     color: var(--dark);
+  }
+
+  @media all and ($topbar-compact) {
+    font-size: 1.1rem;
   }
 
   @media all and ($mobile) {
@@ -608,6 +668,10 @@ body[data-slug="index"] .page-footer .graph {
     color: var(--darkgray);
     white-space: nowrap;
 
+    @media all and ($topbar-compact) {
+      padding: 0.5rem 0.55rem;
+    }
+
     &:hover {
       color: var(--dark);
       background: var(--harbor-surface-strong);
@@ -629,6 +693,16 @@ body[data-slug="index"] .page-footer .graph {
       flex: 1;
       text-align: center;
       padding: 0.45rem 0.6rem;
+    }
+  }
+
+  // Narrow phones: small enough for all four links without scrolling
+  @media all and (max-width: 480px) {
+    gap: 0.1rem;
+
+    & > a {
+      padding: 0.45rem 0.25rem;
+      font-size: 0.84rem;
     }
   }
 }
@@ -671,7 +745,7 @@ body[data-slug="index"] .page-footer .graph {
       min-width: 0;
     }
 
-    @media all and ($mobile) {
+    @media all and ($topbar-compact) {
       width: 40px;
       padding: 0;
       justify-content: center;
@@ -1474,7 +1548,33 @@ a.harbor-top-button {
   color: var(--gray);
 }
 
-// The Projects index groups notes itself, so hide the automatic flat listing.
+// Portfolio: each section's list of notes becomes a card grid (built in
+// quartz/components/projectCards.ts), three columns wide on desktop. Unlike the
+// home band, auto-fill keeps cards the same width in sections with few projects.
+.harbor-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2.5rem;
+
+  // Pitches vary in length, so cut long ones to keep the rows even
+  & .harbor-project-desc {
+    flex: 0 1 auto;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+
+  // Keep the tech stack on the bottom edge of every card in a row
+  & .harbor-project-stack {
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+}
+
+// The Portfolio groups notes itself, so hide the automatic flat listing.
 body[data-slug="projects/index"] .page-listing {
   display: none;
 }

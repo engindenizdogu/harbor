@@ -25,7 +25,7 @@ const navLinks: {
   },
   { label: "Knowledge Base", slug: "toc" as FullSlug, match: (s) => s === "toc" },
   {
-    label: "Projects",
+    label: "Portfolio",
     slug: "projects/index" as FullSlug,
     match: (s) => s.startsWith("projects/"),
   },

@@ -11,7 +11,7 @@ draft: false
 > In-memory semantic knowledge graph that converts personal documents into topic-aware discovery, visualizations, and reproducible experiment logs.
 
 ## Quick Facts
-- **Context:** CS584 NLP Knowledge Graph Project
+- **Context:** CS584 NLP Knowledge Graph Project (Spring 2026)
 - **Tech Stack:** Python 3.13+, OpenAI API, sentence-transformers (mpnet), KeyBERT, TextRank, NLTK, NetworkX, PyVis, NumPy, uv
 - **Links:** [GitHub Repo](https://github.com/engindenizdogu/octo-knowledge-graph/tree/main) | [Project Report (PDF)](https://github.com/engindenizdogu/octo-knowledge-graph/blob/main/docs/report/CS584_Project_Report.pdf)
 
