@@ -1,7 +1,7 @@
 ---
 title: Query-Aware Truncation and Evidence Recall for Long Inputs
 tags:
-  - projects
+  - publications
   - portfolio
   - nlp
   - llm
@@ -12,6 +12,7 @@ draft: false
 > A workshop paper showing that when a long input overflows an LLM's context window, keeping the chunks that best match the question, in their original order, recovers most of the accuracy that the standard middle truncation throws away.
 
 ## Quick Facts
+- **Venue:** AAAI-27 Workshop
 - **Context:** Research with Adarsh Vatsa under Prof. William Eiers, Stevens Institute of Technology (06/2026 – 12/2026). Paper accepted at the **AAAI-27 Workshop on New Frontiers in Information Retrieval (FrontierIR)**, which is non-archival, and posted on arXiv (cs.IR) on December 17, 2026. The project started as "LLM Caching & Recursive Language Models (RLMs)" and was later called "Budget-Aware Long-Context Execution" before it settled on overflow policies.
 - **Tech Stack:** **Python**, **vLLM**, **Qwen3.6-35B-A3B**, **DeepSeek-V4-Flash**, **BM25**, **Qwen3-Embedding-0.6B**, **FAISS**, reciprocal-rank fusion, **Slurm** (4x L40S and 4x H200 nodes), GPT-5.6 Luna as LLM judge via OpenRouter, paired bootstrap and randomization tests with Holm correction
 - **Links:** [Paper (arXiv:2612.27807)](https://arxiv.org/abs/2612.27807) | [HTML Version](https://arxiv.org/html/2612.27807) | [Code and Results](https://github.com/engindenizdogu/query-aware-truncation) | [Research Repo](https://github.com/adarsh-vatsa/RLMs)
@@ -68,4 +69,4 @@ Scores at each benchmark's default window with Qwen3.6-35B-A3B, thinking off (ac
 - Writing the plan before running keeps a large sweep honest: configurations designed after seeing results, such as the BM25 recipe, stay exploratory even when they score higher.
 
 ---
-*Related:* [[Projects/index|Projects MOC]], [[Retrieval-Augmented Generation]], [[LM Benchmarks]], [[Mixture of Experts]], [[Chain-of-Thought Prompting]], [[KV Cache]]
+*Related:* [[Publications MOC]], [[Portfolio/index|Portfolio]], [[Retrieval-Augmented Generation]], [[LM Benchmarks]], [[Mixture of Experts]], [[Chain-of-Thought Prompting]], [[KV Cache]]

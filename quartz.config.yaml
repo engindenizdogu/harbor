@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: "Deniz's Knowledge Base"
-  pageTitleSuffix: " | Deniz's Knowledge Base"
+  pageTitle: "Deniz Dogu"
+  pageTitleSuffix: " | Deniz Dogu"
   enableSPA: true
   enablePopovers: false
   analytics:
@@ -28,7 +28,7 @@ configuration:
         gray: "#8792a2"
         darkgray: "#2a3b4f"
         dark: "#1b2227"
-        secondary: "#026fd4"
+        secondary: "#0267c6"
         tertiary: "#0388fc"
         highlight: rgba(3, 136, 252, 0.08)
         textHighlight: "#ffc2a877"

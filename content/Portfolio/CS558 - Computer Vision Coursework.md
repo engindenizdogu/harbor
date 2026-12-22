@@ -80,4 +80,4 @@ flowchart LR
 - Pixel accuracy rewards predicting the majority class; IoU ignores true negatives and exposes it: see [[Intersection over Union]].
 
 ---
-*Related:* [[Projects/index|Projects MOC]], [[Computer Vision MOC]], [[Harris Corner Detector]], [[Multi-Scale Template Matching]], [[RANSAC]], [[Image Stitching]], [[LeNet-5]], [[U-Net]], [[Template Matching Snippets]]
+*Related:* [[Portfolio/index|Portfolio]], [[Computer Vision MOC]], [[Harris Corner Detector]], [[Multi-Scale Template Matching]], [[RANSAC]], [[Image Stitching]], [[LeNet-5]], [[U-Net]], [[Template Matching Snippets]]

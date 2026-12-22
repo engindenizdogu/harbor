@@ -439,7 +439,14 @@ export async function handleBuild(argv) {
     const { default: buildQuartz } = await import(`../../${cacheFile}?update=${randomUUID()}`)
     // ^ this import is relative, so base "cacheFile" path can't be used
 
-    cleanupBuild = await buildQuartz(argv, buildMutex, clientRefresh)
+    const cleanup = await buildQuartz(argv, buildMutex, clientRefresh)
+    if (lastBuildMs > buildStart) {
+      // Another source change came in during this build. Stop watching the content
+      // here, or this build would keep publishing its outdated code after note edits.
+      await cleanup?.()
+      return
+    }
+    cleanupBuild = cleanup
     clientRefresh()
   }
 

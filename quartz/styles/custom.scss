@@ -16,8 +16,16 @@
   --harbor-accent-hover: #0277e0;
   --harbor-on-accent: #ffffff;
   --harbor-warm: #ff6b3d;
-  --harbor-moc: rgb(244, 103, 78); // graph: map-of-contents nodes
-  --harbor-pink: rgb(110, 221, 208); // graph: visited notes
+  // Text shades that meet the 4.5:1 contrast minimum on every site background
+  --harbor-warm-text: #b83a10;
+  --harbor-soft: #5c6877;
+  --harbor-button: #026fd4; // under white text, in both themes
+  --harbor-button-hover: #cc4418; // warms from blue to coral, like the hero's contour lines
+  // Graph nodes, in the blue and coral of the hero's contour lines (ramp() in
+  // heroField.inline.ts). The patched graph plugin reads these names from :root;
+  // unvisited notes use the theme's --gray.
+  --harbor-moc: #ff7345; // maps of content
+  --harbor-pink: #0388fc; // visited notes
   --harbor-highlighter: rgba(255, 230, 0, 0.55);
   --harbor-grain: 0.16;
   --harbor-topbar-bg: rgba(248, 250, 253, 0.62);
@@ -43,6 +51,9 @@
   --harbor-accent-hover: #2b9bff;
   --harbor-on-accent: #ffffff;
   --harbor-warm: #ff8257;
+  --harbor-warm-text: #ff8257;
+  --harbor-soft: #8f9eb0;
+  --harbor-pink: #2994ff;
   --harbor-highlighter: rgba(255, 214, 0, 0.35);
   --harbor-grain: 0.12;
   --harbor-topbar-bg: rgba(13, 20, 28, 0.62);
@@ -140,6 +151,9 @@ $harbor-domains: (
 // ----------------------------------------------------------------------------
 
 body {
+  // The theme gray is too light for small text. The graph reads it from :root, so
+  // its dots keep the lighter shade.
+  --gray: var(--harbor-soft);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
@@ -331,7 +345,7 @@ article a:has(> img) {
 // The explorer sidebar belongs to the knowledge base. The home page and the
 // Portfolio index have no sidebars (the top bar and their cards handle
 // navigation); content is centered at a comfortable width.
-body:is([data-slug="index"], [data-slug="projects/index"])
+body:is([data-slug="index"], [data-slug="portfolio/index"])
   .page[data-frame="harbor"]
   > #quartz-body {
   grid-template-columns: minmax(0, 1fr);
@@ -356,9 +370,30 @@ body:is([data-slug="index"], [data-slug="projects/index"])
   }
 }
 
-// Project notes are part of the Portfolio: no explorer either. The left column
-// stays empty and matches the outline's width, so the note itself is centered.
-body[data-slug^="projects/"]:not([data-slug="projects/index"])
+// The Knowledge Base page has no outline, so its cards use that column too
+body[data-slug="toc"] .page[data-frame="harbor"] > #quartz-body {
+  & > .sidebar.right {
+    display: none;
+  }
+
+  & > .center {
+    @media all and ($desktop) {
+      grid-column: grid-center-start / -1;
+    }
+  }
+
+  & .harbor-grid {
+    margin: 1.75rem 0 0.5rem;
+  }
+}
+
+// Project and publication notes are part of the Portfolio: no explorer either, and the
+// same goes for the Experience page. The left column stays empty and matches the outline's
+// width, so the note itself is centered.
+body:is([data-slug^="portfolio/"], [data-slug^="publications/"], [data-slug="experience"]):not(
+    [data-slug="portfolio/index"],
+    [data-slug="publications/publications-moc"]
+  )
   .page[data-frame="harbor"]
   > #quartz-body {
   --side: clamp(200px, 19vw, 280px);
@@ -945,7 +980,7 @@ $topbar-compact: "(max-width: 980px)";
     font-weight: 600;
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    color: color-mix(in srgb, var(--c, var(--gray)) 70%, var(--dark));
+    color: color-mix(in srgb, var(--c, var(--gray)) 55%, var(--dark));
     background: color-mix(in srgb, var(--c, var(--gray)) 13%, transparent);
 
     &:hover {
@@ -1165,6 +1200,26 @@ a.harbor-top-button {
     @include harbor-grain;
   }
 
+  // Contour field that reacts to the cursor (scripts/heroField.inline.ts). When it
+  // runs, it takes the place of the blobs and grain above.
+  & .harbor-hero-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    animation: harbor-fade-in 0.6s ease;
+  }
+
+  &.has-field {
+    background: var(--harbor-panel);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
   // Too narrow for photo beside text: stack the photo above
   @media all and (max-width: 760px) {
     grid-template-columns: minmax(0, 1fr);
@@ -1173,7 +1228,7 @@ a.harbor-top-button {
     & .harbor-hero-photo {
       order: -1;
       justify-self: start;
-      max-width: 160px;
+      max-width: 120px;
     }
   }
 
@@ -1209,6 +1264,58 @@ a.harbor-top-button {
     );
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+}
+
+@keyframes harbor-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Three proof points under the intro
+.page article .harbor-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.9rem;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    max-width: 10.5rem;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--darkgray);
+  }
+
+  & strong {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-family: var(--headerFont);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  // Phones: one compact row per fact, with the figures in their own column
+  @media all and (max-width: 560px) {
+    display: grid;
+    gap: 0.7rem;
+
+    & > li {
+      display: grid;
+      grid-template-columns: 5.6rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+      max-width: none;
+    }
+
+    & strong {
+      margin: 0;
+      font-size: 1.25rem;
+    }
   }
 }
 
@@ -1274,11 +1381,11 @@ a.harbor-top-button {
 
   &.harbor-btn-primary {
     color: var(--harbor-on-accent);
-    background: var(--harbor-accent);
+    background: var(--harbor-button);
     border-color: transparent;
 
     &:hover {
-      background: var(--harbor-accent-hover);
+      background: var(--harbor-button-hover);
     }
   }
 }
@@ -1345,7 +1452,7 @@ a.harbor-top-button {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--harbor-warm);
+  color: var(--harbor-warm-text);
 
   &::before {
     content: "";
@@ -1365,7 +1472,13 @@ a.harbor-top-button {
   color: var(--dark);
 }
 
-// Domain cards: white panels, each tinted with its domain color (--c)
+// Domain cards: white panels, each tinted with its domain color (--c). The home page
+// writes them out in content/index.md; the Knowledge Base page builds them from its
+// table (quartz/components/domainCards.ts).
+.harbor-card:not([data-domain]) {
+  --c: var(--gray);
+}
+
 .harbor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1523,7 +1636,7 @@ a.harbor-top-button {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--harbor-warm);
+  color: var(--harbor-warm-text);
 }
 
 .harbor-project-title {
@@ -1557,6 +1670,38 @@ a.harbor-top-button {
   gap: 1rem;
   margin: 1rem 0 2.5rem;
 
+  // The note's first image, running to the card's edges. Projects without one get
+  // contour lines, like the home hero.
+  & .harbor-project-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    margin: -1.35rem -1.35rem 0.5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--harbor-glass-border);
+    border-radius: calc(var(--harbor-radius) - 1px) calc(var(--harbor-radius) - 1px) 0 0;
+    background: var(--harbor-surface);
+
+    &:empty {
+      background-image: repeating-radial-gradient(
+        140% 100% at 18% 115%,
+        transparent 0 13px,
+        color-mix(in srgb, var(--harbor-accent) 24%, transparent) 14px 15px,
+        transparent 16px
+      );
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      border-radius: 0;
+      object-fit: cover;
+      object-position: 0 50%; // keep a figure's left edge, where its labels are
+    }
+  }
+
   // Pitches vary in length, so cut long ones to keep the rows even
   & .harbor-project-desc {
     flex: 0 1 auto;
@@ -1574,7 +1719,353 @@ a.harbor-top-button {
   }
 }
 
-// The Portfolio groups notes itself, so hide the automatic flat listing.
-body[data-slug="projects/index"] .page-listing {
+// The Portfolio groups notes itself, so hide the automatic flat listing. Landing
+// pages also skip the note details (reading time, tags).
+body[data-slug="portfolio/index"] .page-listing,
+body:is([data-slug="portfolio/index"], [data-slug="toc"]) :is(.content-meta, .tags) {
   display: none;
+}
+
+:root[saved-theme="dark"] .harbor-project-media img {
+  filter: brightness(0.86);
+}
+
+// ----------------------------------------------------------------------------
+// Experience page (content/Experience.md)
+// ----------------------------------------------------------------------------
+
+// Reader-facing page: no note details above the content, and no entry in the
+// knowledge base explorer.
+body[data-slug="experience"] :is(.breadcrumb-container, .content-meta, .tags),
+.explorer li:has(> a[href$="/experience"]) {
+  display: none;
+}
+
+.page article .harbor-cv {
+  --panel-pad: clamp(1.25rem, 3vw, 2.75rem); // side padding of the white panel
+  --harbor-soft: #505c6b; // a little darker than elsewhere, for text on the heatmap
+  --heat-1: color-mix(in srgb, var(--harbor-warm) 7%, transparent);
+  --heat-2: color-mix(in srgb, var(--harbor-warm) 12%, transparent);
+  --heat-3: color-mix(in srgb, var(--harbor-warm) 19%, transparent);
+  position: relative;
+  isolation: isolate; // keeps the glow above the panel but below the text
+  font-size: 0.94rem;
+  line-height: 1.6;
+
+  & h2 {
+    margin-top: 2.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  & h3 {
+    margin: 1.7rem 0 0.1rem;
+    font-size: 1.14rem;
+  }
+
+  & :is(h2, h3) {
+    // Clears the top bar plus the sticky lens buttons (or, on tablets, the strip)
+    scroll-margin-top: calc(var(--harbor-topbar-h) + 4.25rem);
+
+    @media all and ($mobile) {
+      scroll-margin-top: 0.5rem; // the page already leaves room for the strip
+    }
+  }
+
+  & ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  & li {
+    margin: 0.45rem 0;
+    transition: color 0.25s ease;
+
+    &::marker {
+      color: var(--harbor-soft);
+    }
+  }
+}
+
+.page article .harbor-cv-contact {
+  margin: 0 0 1.2rem;
+}
+
+.page article .harbor-cv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--harbor-soft);
+}
+
+.harbor-cv :is(.harbor-cv-contact, .harbor-cv-meta) .external-icon {
+  display: none;
+}
+
+// Small text and links need more light on the dark heatmap
+:root[saved-theme="dark"] .page article .harbor-cv {
+  --harbor-soft: #a9b6c6;
+  --secondary: #6bb8ff;
+  --heat-3: color-mix(in srgb, var(--harbor-warm) 13%, transparent);
+}
+
+// The heatmap (drawn in experienceHeat.inline.ts) sits behind the text and reaches the
+// edges of the panel
+.harbor-heatmap {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(-1 * var(--panel-pad));
+  width: calc(100% + 2 * var(--panel-pad));
+  height: calc(100% + 2.25rem); // down to the end of the panel
+  pointer-events: none;
+  animation: harbor-fade-in 0.4s ease both;
+  transition: opacity 0.4s ease;
+
+  &.is-leaving {
+    opacity: 0;
+    animation: none;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+// Phrase heat: data-heat lists "lens-level" pairs, e.g. "top-3 ml-2". The glow sits
+// on a negative layer so it never covers the lines above and below.
+.harbor-cv mark {
+  position: relative;
+  z-index: -1;
+  color: inherit;
+  background: var(--heat, transparent);
+  border-radius: 4px;
+  box-shadow: 0 0 9px 5px var(--heat, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@each $lens in top, research, ml, data {
+  .harbor-cv[data-lens="#{$lens}"] {
+    @for $level from 1 through 3 {
+      & mark[data-heat~="#{$lens}-#{$level}"] {
+        --heat: var(--heat-#{$level});
+        color: var(--dark);
+      }
+    }
+
+    & mark[data-heat~="#{$lens}-3"] {
+      font-weight: 600;
+    }
+
+    // A specific question also quiets the bullets that do not answer it
+    @if $lens != top {
+      & li:not(:has(mark[data-heat*="#{$lens}-"])),
+      & li:not(:has(mark[data-heat*="#{$lens}-"])) strong {
+        color: var(--harbor-soft);
+      }
+    }
+  }
+}
+
+// On the heatmap only the hottest phrases keep a highlight of their own
+.harbor-cv.has-heatmap mark {
+  --heat-1: transparent;
+  --heat-2: transparent;
+}
+
+// Switched off: no color at all. The filters still bold and quiet the text.
+.harbor-cv[data-heatmap="off"] mark {
+  --heat-1: transparent;
+  --heat-2: transparent;
+  --heat-3: transparent;
+}
+
+.harbor-lens {
+  position: sticky;
+  top: var(--harbor-topbar-h);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 calc(-1 * var(--panel-pad)); // covers the heatmap's full width when stuck
+  padding: 0.6rem var(--panel-pad);
+  background: var(--harbor-panel);
+
+  & > span {
+    margin-right: 0.2rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--harbor-soft);
+  }
+
+  & > button {
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    background: var(--harbor-panel);
+    color: var(--darkgray);
+    font-family: var(--bodyFont);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--harbor-accent);
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--light);
+      background: var(--dark);
+      border-color: var(--dark);
+    }
+  }
+
+  & > .harbor-heat-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    padding: 0;
+    border-color: transparent;
+
+    // Track, with the knob drawn as a gradient that slides across it
+    &::before {
+      content: "";
+      width: 2.1rem;
+      height: 1.2rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle, #ffffff 0.42rem, transparent 0.46rem) 0 50% / 1.2rem 100%
+        no-repeat var(--harbor-soft);
+      transition:
+        background-position 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    &[aria-checked="true"]::before {
+      background-color: var(--harbor-button);
+      background-position-x: 100%;
+    }
+
+    &:hover {
+      border-color: transparent;
+      color: var(--dark);
+    }
+  }
+}
+
+// Outline as a heat strip: the script gives every link a color from the heatmap's
+// scale (--heat-color) and its strength (--heat)
+body[data-slug="experience"] .toc .toc-content {
+  border-left: none;
+
+  & > li > a {
+    --bar: color-mix(
+      in srgb,
+      var(--heat-color, var(--harbor-warm)) var(--heat, 0%),
+      var(--lightgray)
+    );
+    margin: 0 0 3px;
+    padding: 0.25rem 0 0.25rem 0.8rem;
+    border-left: 7px solid var(--bar);
+    line-height: 1.35;
+    color: var(--harbor-soft);
+    transition: border-color 0.3s ease;
+
+    &.in-view {
+      color: var(--harbor-soft);
+      border-left-color: var(--bar);
+    }
+
+    &[aria-current] {
+      color: var(--dark);
+      font-weight: 700;
+    }
+  }
+}
+
+// Small screens: the outline becomes a sticky, swipeable strip above the content
+@media all and not ($desktop) {
+  body[data-slug="experience"] #quartz-root > #quartz-body {
+    grid-template-areas:
+      "grid-topbar"
+      "grid-sidebar-right"
+      "grid-center"
+      "grid-footer";
+
+    & > .sidebar.right {
+      position: sticky;
+      top: var(--harbor-topbar-h);
+      z-index: 3;
+      padding: 0.75rem 0;
+      background: var(--light);
+    }
+
+    & .harbor-lens {
+      position: static;
+    }
+
+    & .harbor-heat-switch {
+      margin-left: 0;
+    }
+
+    & .toc {
+      display: block; // hidden on small screens elsewhere
+      min-width: 0;
+    }
+
+    & .toc-header {
+      display: none;
+    }
+
+    & .toc-content {
+      position: relative; // the script reads the entries' offsets from here
+      display: flex;
+      gap: 0.5rem;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      & > li {
+        flex: none;
+        max-width: 11rem;
+        padding: 0;
+
+        & > a {
+          margin: 0;
+          padding: 0.4rem 0 0;
+          overflow: hidden;
+          border-left: none;
+          border-top: 6px solid var(--bar);
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+
+@media all and ($mobile) {
+  body[data-slug="experience"] #quartz-root > #quartz-body > .sidebar.right {
+    top: 0; // the top bar scrolls away on phones
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harbor-hero-field,
+  .harbor-cv * {
+    animation: none;
+    transition: none;
+  }
 }

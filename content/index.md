@@ -16,11 +16,17 @@ enableToc: false
 <a href="mailto:edogu@stevens.edu">Email</a>
 </div>
 
-I'm a Master's student based in ==New York City==, studying ==Machine Learning== at ==Stevens Institute of Technology==. I created this site to keep my notes organized and build my own knowledge base. The topics you see here are drawn from my academic and professional work, as well as my interests.
+I'm a data scientist in New York City with an M.S. in Machine Learning from Stevens Institute of Technology. I work on fraud models, streaming analytics and long-context LLM evaluation, and I keep my notes here.
+
+<ul class="harbor-facts">
+<li><strong>$4M</strong>prevented payments my fraud models contributed to</li>
+<li><strong>AAAI-27</strong>workshop paper, first author</li>
+<li><strong>50+</strong>production models tracked on my dashboards</li>
+</ul>
 
 <div class="harbor-cta">
 <a class="harbor-btn" href="./toc">Explore notes</a>
-<a class="harbor-btn" href="./projects/">My projects</a>
+<a class="harbor-btn" href="./portfolio/">My projects</a>
 <a class="harbor-btn harbor-btn-primary" href="https://calendar.app.google/BZksim3UkVvi1c4P7" target="_blank" rel="noopener noreferrer">Schedule a call</a>
 </div>
 </div>
@@ -35,12 +41,12 @@ I'm a Master's student based in ==New York City==, studying ==Machine Learning==
 <p class="harbor-kicker">Recent projects</p>
 <p class="harbor-section-title">What I've been building</p>
 </div>
-<a class="harbor-band-link" href="./projects/">All projects →</a>
+<a class="harbor-band-link" href="./portfolio/">All projects →</a>
 </div>
 <div class="harbor-band-grid">
-<a class="harbor-project" href="./projects/query-aware-truncation-and-evidence-recall-for-long-inputs"><span class="harbor-project-meta">AAAI-27 Workshop Paper · December 2026</span><span class="harbor-project-title">Query-Aware Truncation and Evidence Recall for Long Inputs</span><span class="harbor-project-desc">Keeps the chunks of an overflowing input that best match the question, recovering most of what middle truncation loses on three long-context benchmarks.</span><span class="harbor-project-stack">Python · vLLM · BM25 · FAISS · Qwen3.6 · DeepSeek-V4</span></a>
-<a class="harbor-project" href="./projects/graph-based-personal-news-recommender"><span class="harbor-project-meta">Course project · December 2026</span><span class="harbor-project-title">Graph-Based Personal News Recommender</span><span class="harbor-project-desc">Ranks a personal news feed from a graph of articles, sources, topics and LLM-extracted entities; retraining on my ratings doubled the share of liked picks.</span><span class="harbor-project-stack">PyTorch Geometric · scikit-learn · OpenRouter · Streamlit</span></a>
-<a class="harbor-project" href="./projects/ny-harbor-vessel-traffic-analytics"><span class="harbor-project-meta">Course project · December 2026</span><span class="harbor-project-title">NY Harbor Vessel Traffic Analytics</span><span class="harbor-project-desc">Tracks New York Harbor ship traffic live from AIS reports, forecasts day-ahead arrivals, and flags signal gaps and off-route ships.</span><span class="harbor-project-stack">Spark · Kafka · DuckDB · Streamlit · Azure</span></a>
+<a class="harbor-project" href="./publications/query-aware-truncation-and-evidence-recall-for-long-inputs"><span class="harbor-project-meta">AAAI-27 Workshop Paper · December 2026</span><span class="harbor-project-title">Query-Aware Truncation and Evidence Recall for Long Inputs</span><span class="harbor-project-desc">Keeps the chunks of an overflowing input that best match the question, recovering most of what middle truncation loses on three long-context benchmarks.</span><span class="harbor-project-stack">Python · vLLM · BM25 · FAISS · Qwen3.6 · DeepSeek-V4</span></a>
+<a class="harbor-project" href="./portfolio/graph-based-personal-news-recommender"><span class="harbor-project-meta">Course project · December 2026</span><span class="harbor-project-title">Graph-Based Personal News Recommender</span><span class="harbor-project-desc">Ranks a personal news feed from a graph of articles, sources, topics and LLM-extracted entities; retraining on my ratings doubled the share of liked picks.</span><span class="harbor-project-stack">PyTorch Geometric · scikit-learn · OpenRouter · Streamlit</span></a>
+<a class="harbor-project" href="./portfolio/ny-harbor-vessel-traffic-analytics"><span class="harbor-project-meta">Course project · December 2026</span><span class="harbor-project-title">NY Harbor Vessel Traffic Analytics</span><span class="harbor-project-desc">Tracks New York Harbor ship traffic live from AIS reports, forecasts day-ahead arrivals, and flags signal gaps and off-route ships.</span><span class="harbor-project-stack">Spark · Kafka · DuckDB · Streamlit · Azure</span></a>
 </div>
 </div>
 

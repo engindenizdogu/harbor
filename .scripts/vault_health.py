@@ -33,7 +33,7 @@ LINT_EVERY_DAYS = 30
 AUTO_FLUSH_HOURS = 12
 STALE_DRAIN_MINUTES = 10
 SKIP_DIRS = {"_Private", "Templates", "Assets"}
-EXEMPT_ORPHAN = {"index", "toc", "Vault To Dos"}
+EXEMPT_ORPHAN = {"index", "toc", "Experience", "Vault To Dos"}
 FM_KEYS = {"title", "tags", "draft"}
 WIKILINK = re.compile(r"\[\[([^\]|#]+)")
 

@@ -6,6 +6,10 @@ import { QuartzEmitterPlugin } from "../types"
 import spaRouterScript from "../../components/scripts/spa.inline"
 // @ts-ignore
 import popoverScript from "../../components/scripts/popover.inline"
+// @ts-ignore
+import heroFieldScript from "../../components/scripts/heroField.inline"
+// @ts-ignore
+import experienceHeatScript from "../../components/scripts/experienceHeat.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -83,6 +87,9 @@ async function joinScripts(scripts: string[]): Promise<string> {
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
   const cfg = ctx.cfg.configuration
+
+  // Harbor pages: home hero effect and Experience page heatmap
+  componentResources.afterDOMLoaded.push(heroFieldScript, experienceHeatScript)
 
   // popovers
   if (cfg.enablePopovers) {

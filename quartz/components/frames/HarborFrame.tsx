@@ -9,26 +9,15 @@ import { FullSlug, pathToRoot, resolveRelative } from "../../util/path"
  * The frame also renders its own footer (social links + back-to-top button)
  * instead of the components in the `footer` layout position.
  */
-const navLinks: {
-  label: string
-  slug: FullSlug
-  match: (slug: string) => boolean
-  // Standalone page under quartz/static: not a Quartz page, so the SPA router skips it
-  staticPath?: string
-}[] = [
+const navLinks: { label: string; slug: FullSlug; match: (slug: string) => boolean }[] = [
   { label: "Home", slug: "index" as FullSlug, match: (s) => s === "index" },
-  {
-    label: "Experience",
-    slug: "index" as FullSlug,
-    match: () => false,
-    staticPath: "static/experience.html",
-  },
-  { label: "Knowledge Base", slug: "toc" as FullSlug, match: (s) => s === "toc" },
+  { label: "Experience", slug: "experience" as FullSlug, match: (s) => s === "experience" },
   {
     label: "Portfolio",
-    slug: "projects/index" as FullSlug,
-    match: (s) => s.startsWith("projects/"),
+    slug: "portfolio/index" as FullSlug,
+    match: (s) => /^(portfolio|publications)\//.test(s) && s !== "publications/publications-moc",
   },
+  { label: "Knowledge Base", slug: "toc" as FullSlug, match: (s) => s === "toc" },
 ]
 
 const socialLinks: { label: string; href: string }[] = [
@@ -69,8 +58,7 @@ export const HarborFrame: PageFrame = {
             <nav class="harbor-nav" aria-label="Primary">
               {navLinks.map((link) => (
                 <a
-                  href={link.staticPath ? `${root}/${link.staticPath}` : pageHref(link.slug)}
-                  data-router-ignore={link.staticPath ? "" : undefined}
+                  href={pageHref(link.slug)}
                   class={link.match(slug) ? "active" : undefined}
                   aria-current={link.match(slug) ? "page" : undefined}
                 >

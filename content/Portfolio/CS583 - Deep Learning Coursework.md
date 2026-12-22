@@ -42,4 +42,4 @@ flowchart TD
 - Yielded >90% classification accuracy on MNIST using supervised 2D latent features, confirming the value of label supervision for discriminative representations.
 
 ---
-*Related:* [[Projects/index|Projects MOC]]
+*Related:* [[Portfolio/index|Portfolio]]

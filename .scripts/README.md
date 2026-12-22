@@ -5,7 +5,7 @@ Read this file only when running an ingestion or touching the Quartz site. It is
 ## How `ingest.py` behaves
 - Resolves paths relative to the repo, so it runs from anywhere: `python3 .scripts/ingest.py`.
 - Each top-level folder in `.raw_sources/` becomes a domain folder in `content/`. Notes get `title`, `tags`, `draft: false` front matter (any existing front matter and a duplicate H1 are dropped).
-- Creates or updates the domain MOC, and adds a row to the table in `content/toc.md` for new domains. The row's summary is a `TODO` placeholder: replace it with a real one.
+- Creates or updates the domain MOC, and adds a row to the table in `content/toc.md` for new domains. The row's summary is a `TODO` placeholder: replace it with a real one. The site shows that table as cards; give a new domain its icon in `quartz/components/domainCards.ts` and its color in `quartz/styles/custom.scss` (without them it gets a gray folder).
 - Never overwrites existing notes and leaves non-markdown files and loose files in place, printing `SKIPPED` for each. Place these manually, then clear `.raw_sources/`.
 - Edit the script's mapping logic (tags, destination, MOC layout) for each batch before running.
 

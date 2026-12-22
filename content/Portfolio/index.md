@@ -5,8 +5,11 @@ tags:
   - moc
 draft: false
 ---
-## Projects
+## Publications
 - [[Query-Aware Truncation and Evidence Recall for Long Inputs]]
+- [[Joulin - Blockchain-based P2P Energy Trading|Joulin: Blockchain-based P2P Energy Trading Using Smart Contracts]]
+
+## Projects
 - [[Automatic Tag Generation and Clustering with LLMs]]
 - [[NY Harbor Vessel Traffic Analytics]]
 - [[Graph-Based Personal News Recommender]]
@@ -22,9 +25,3 @@ draft: false
 ## Hackathons
 - [[AI App Generation and Discovery]]
 - [[Palapa Voice-First Cash Register]]
-
-## Project Ideas
-- [[Anti-Bot Machine Learning|Bot Behavior Classifier]]
-
-## Guidelines & Templates
-- [[Course Project Report Guidelines]]

@@ -39,4 +39,4 @@ flowchart LR
 - Demonstrated reliable tool invocation by prompting the custom agent to intercept and compute arithmetic expressions before generating final responses.
 
 ---
-*Related:* [[Projects/index|Projects MOC]]
+*Related:* [[Portfolio/index|Portfolio]]

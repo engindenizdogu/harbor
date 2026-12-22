@@ -15,6 +15,7 @@ import { i18n } from "../i18n"
 import { styleText } from "util"
 import { resolveFrame } from "./frames"
 import { projectCards } from "./projectCards"
+import { domainCards } from "./domainCards"
 import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
 
@@ -319,8 +320,10 @@ export function renderPage(
     }
   }
 
-  // Show the project lists on the Portfolio page as cards
+  // Show the project lists on the Portfolio page, and the domain table on the
+  // Knowledge Base page, as cards
   projectCards(root, slug, componentData)
+  domainCards(root, slug, componentData)
 
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root

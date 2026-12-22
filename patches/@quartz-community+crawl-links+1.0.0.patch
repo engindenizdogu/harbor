@@ -1,0 +1,19 @@
+diff --git a/node_modules/@quartz-community/crawl-links/dist/index.js b/node_modules/@quartz-community/crawl-links/dist/index.js
+index 5005175..e3a04eb 100644
+--- a/node_modules/@quartz-community/crawl-links/dist/index.js
++++ b/node_modules/@quartz-community/crawl-links/dist/index.js
+@@ -132,6 +132,14 @@ function transformLink(src, target, opts) {
+         const fileName = parts.at(-1);
+         return targetCanonical === fileName;
+       });
++      if (!isMultiSegment && matchingFileNames.length === 0) {
++        // A note named after its folder (X/X.md) is published as X/index, so its own
++        // name is not in the slug: match on the folder name instead.
++        const withIndex = targetCanonical + "/index";
++        matchingFileNames.push(
++          ...opts.allSlugs.filter((slug2) => slug2 === withIndex || slug2.endsWith("/" + withIndex))
++        );
++      }
+       if (matchingFileNames.length === 1) {
+         const matchedSlug = matchingFileNames[0];
+         return resolveRelative(effectiveSrc, matchedSlug) + targetAnchor;

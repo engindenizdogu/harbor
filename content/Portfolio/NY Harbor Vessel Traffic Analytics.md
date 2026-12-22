@@ -86,4 +86,4 @@ flowchart LR
 - Right-size the stack: after aggregation the forecast data is a few thousand bins, so scikit-learn beats Spark MLlib, and a FastAPI layer and an alerts topic were dropped because nothing read them.
 
 ---
-*Related:* [[Projects/index|Projects MOC]] | [[Apache Spark]] | [[Stream Processing and Event Streaming]] | [[Random Forest]]
+*Related:* [[Portfolio/index|Portfolio]] | [[Apache Spark]] | [[Stream Processing and Event Streaming]] | [[Random Forest]]

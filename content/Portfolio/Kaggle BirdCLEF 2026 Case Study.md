@@ -66,4 +66,4 @@ flowchart LR
 *Source: [LinkedIn — Engin Deniz Dogu](https://www.linkedin.com/posts/engindenizdogu_birdclef-2026-starter-case-study-activity-7470553001930207233-_9US)*
 
 ---
-*Related:* [[Projects/index|Projects MOC]] | [[CS583 - Deep Learning Coursework]] | [[Machine Learning MOC]]
+*Related:* [[Portfolio/index|Portfolio]] | [[CS583 - Deep Learning Coursework]] | [[Machine Learning MOC]]

@@ -78,4 +78,4 @@ flowchart LR
 - Leakage control drives the design: features never include ratings, the topic list comes from article text only, and the split follows publish time within each source.
 
 ---
-*Related:* [[Projects/index|Projects MOC]] | [[Graph Neural Networks]] | [[Random Forest]] | [[Automatic Tag Generation and Clustering with LLMs]]
+*Related:* [[Portfolio/index|Portfolio]] | [[Graph Neural Networks]] | [[Random Forest]] | [[Automatic Tag Generation and Clustering with LLMs]]
