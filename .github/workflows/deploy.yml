@@ -43,3 +43,39 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Second copy of the site: built for denizdogu.me and published from that repo
+  deploy-domain:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Fetch all history for git info
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install Dependencies
+        run: npm ci
+      - name: Build Quartz for denizdogu.me
+        run: |
+          sed -i 's#^  baseUrl: .*#  baseUrl: denizdogu.me#' quartz.config.yaml
+          grep -qx '  baseUrl: denizdogu.me' quartz.config.yaml
+          npx quartz build
+      - name: Publish to the denizdogu.me repo
+        env:
+          DEPLOY_KEY: ${{ secrets.DOMAIN_DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
+          echo "$DEPLOY_KEY" > "$RUNNER_TEMP/deploy_key"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          cd public
+          echo denizdogu.me > CNAME
+          touch .nojekyll
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Publish harbor@${GITHUB_SHA::7}"
+          git push --force git@github.com:engindenizdogu/denizdogu.me.git main
