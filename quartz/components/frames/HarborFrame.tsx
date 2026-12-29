@@ -49,6 +49,16 @@ export const HarborFrame: PageFrame = {
     const root = notFound ? basePath : pathToRoot(slug)
     const pageHref = (target: FullSlug) =>
       notFound ? `${root}/${target.replace(/(^|\/)index$/, "$1")}` : resolveRelative(slug, target)
+    // The Experience page shows its outline before the content (see custom.scss), so it
+    // also comes first in the HTML: keyboard and screen reader order follow the layout.
+    const outlineFirst = slug === "experience"
+    const rightSidebar = (
+      <div class="right sidebar">
+        {right.map((BodyComponent) => (
+          <BodyComponent {...componentData} />
+        ))}
+      </div>
+    )
     return (
       <>
         {/* Only on the original github.io address: point to the same page on the new one */}
@@ -87,6 +97,7 @@ export const HarborFrame: PageFrame = {
             <BodyComponent {...componentData} />
           ))}
         </div>
+        {outlineFirst && rightSidebar}
         <div class="center">
           <div class="page-header">
             <div class="popover-hint">
@@ -103,11 +114,7 @@ export const HarborFrame: PageFrame = {
             ))}
           </div>
         </div>
-        <div class="right sidebar">
-          {right.map((BodyComponent) => (
-            <BodyComponent {...componentData} />
-          ))}
-        </div>
+        {!outlineFirst && rightSidebar}
         <footer class="harbor-footer">
           <nav class="harbor-footer-links" aria-label="Social">
             {socialLinks.map((link) => (
