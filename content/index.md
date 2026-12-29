@@ -13,7 +13,7 @@ enableToc: false
 <a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 <a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a>
-<a href="mailto:edogu@stevens.edu">Email</a>
+<a href="mailto:e.denizdogu@gmail.com">Email</a>
 </div>
 
 I'm a data scientist in New York City with an M.S. in Machine Learning from Stevens Institute of Technology. I work on fraud models, streaming analytics and long-context LLM evaluation, and I keep my notes here.

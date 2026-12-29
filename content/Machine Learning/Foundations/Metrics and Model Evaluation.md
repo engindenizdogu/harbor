@@ -7,6 +7,7 @@ tags:
 draft: false
 ---
 **Simple comparison table:**
+
 ![[Pasted image 20260425155410.png|465]]
 
 > **NOTE:**

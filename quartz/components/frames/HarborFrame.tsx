@@ -24,7 +24,7 @@ const socialLinks: { label: string; href: string }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/engindenizdogu/" },
   { label: "GitHub", href: "https://github.com/engindenizdogu" },
   { label: "X", href: "https://x.com/denizdou" },
-  { label: "Email", href: "mailto:edogu@stevens.edu" },
+  { label: "Email", href: "mailto:e.denizdogu@gmail.com" },
 ]
 
 export const HarborFrame: PageFrame = {
