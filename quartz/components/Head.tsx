@@ -2,6 +2,7 @@ import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
+import { primaryUrl } from "../util/primarySite"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 
@@ -88,6 +89,9 @@ export default (() => {
             <meta property="twitter:url" content={socialUrl}></meta>
           </>
         )}
+
+        {/* Both copies of the site name denizdogu.me as the original for search engines */}
+        {fileData.slug !== "404" && <link rel="canonical" href={primaryUrl(fileData.slug!)} />}
 
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />

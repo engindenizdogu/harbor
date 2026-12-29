@@ -1,5 +1,6 @@
 import { PageFrame, PageFrameProps } from "./types"
 import { FullSlug, pathToRoot, resolveRelative } from "../../util/path"
+import { primarySite, primaryUrl } from "../../util/primarySite"
 
 /**
  * Harbor frame: the default three-column layout plus a site-wide top bar.
@@ -50,6 +51,14 @@ export const HarborFrame: PageFrame = {
       notFound ? `${root}/${target.replace(/(^|\/)index$/, "$1")}` : resolveRelative(slug, target)
     return (
       <>
+        {/* Only on the original github.io address: point to the same page on the new one */}
+        {componentData.cfg.baseUrl !== primarySite && (
+          <div class="harbor-moved">
+            <p>
+              This site has a new home: <a href={primaryUrl(slug)}>{primarySite}</a>
+            </p>
+          </div>
+        )}
         <div class="harbor-topbar">
           <div class="harbor-topbar-inner">
             <a class="harbor-brand" href={notFound ? `${root}/` : root}>

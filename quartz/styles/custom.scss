@@ -245,8 +245,9 @@ article a:has(> img) {
 
   & > #quartz-body {
     grid-template-columns: 280px minmax(0, 1fr) 280px;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
+      "grid-moved grid-moved grid-moved"
       "grid-topbar grid-topbar grid-topbar"
       "grid-sidebar-left grid-center grid-sidebar-right"
       "grid-footer grid-footer grid-footer";
@@ -256,8 +257,9 @@ article a:has(> img) {
 
     @media all and ($tablet) {
       grid-template-columns: 260px minmax(0, 1fr);
-      grid-template-rows: auto auto auto 1fr;
+      grid-template-rows: auto auto auto auto 1fr;
       grid-template-areas:
+        "grid-moved grid-moved"
         "grid-topbar grid-topbar"
         "grid-sidebar-left grid-center"
         "grid-sidebar-left grid-sidebar-right"
@@ -269,12 +271,17 @@ article a:has(> img) {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
       grid-template-areas:
+        "grid-moved"
         "grid-topbar"
         "grid-sidebar-left"
         "grid-center"
         "grid-sidebar-right"
         "grid-footer";
       padding: 0 1rem;
+    }
+
+    & > .harbor-moved {
+      grid-area: grid-moved;
     }
 
     & > .harbor-topbar {
@@ -347,8 +354,9 @@ body:is([data-slug="index"], [data-slug="portfolio/index"])
   .page[data-frame="harbor"]
   > #quartz-body {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
+    "grid-moved"
     "grid-topbar"
     "grid-center"
     "grid-footer";
@@ -396,8 +404,9 @@ body:is([data-slug^="portfolio/"], [data-slug^="publications/"], [data-slug="exp
   > #quartz-body {
   --side: clamp(200px, 19vw, 280px);
   grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
+    "grid-moved grid-moved grid-moved"
     "grid-topbar grid-topbar grid-topbar"
     ". grid-center grid-sidebar-right"
     "grid-footer grid-footer grid-footer";
@@ -411,6 +420,7 @@ body:is([data-slug^="portfolio/"], [data-slug^="publications/"], [data-slug="exp
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas:
+      "grid-moved"
       "grid-topbar"
       "grid-center"
       "grid-sidebar-right"
@@ -598,6 +608,31 @@ body[data-slug="index"] .page-footer .graph {
 // Below this width the full-size bar no longer fits on one row, so it tightens up
 // (icon-only search, less padding) until phones switch to two rows
 $topbar-compact: "(max-width: 980px)";
+
+// "New home" banner above the bar, only on the github.io copy of the site
+.harbor-moved {
+  // Runs the full viewport width, like the top bar's glass strip
+  margin: 0 calc(50% - 50vw);
+  padding: 0.55rem 1.5rem;
+  background: var(--harbor-button);
+  color: var(--harbor-on-accent);
+  text-align: center;
+
+  & p {
+    margin: 0;
+    color: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  & a,
+  & a:hover {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
 
 .harbor-topbar {
   position: sticky;
@@ -1961,6 +1996,7 @@ body[data-slug="experience"] .toc .toc-content {
 @media all and not ($desktop) {
   body[data-slug="experience"] #quartz-root > #quartz-body {
     grid-template-areas:
+      "grid-moved"
       "grid-topbar"
       "grid-sidebar-right"
       "grid-center"

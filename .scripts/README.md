@@ -18,5 +18,6 @@ Read this file only when running an ingestion or touching the Quartz site. It is
 ## Repo Commands
 - Site config, plugins and layout all live in `quartz.config.yaml` (defaults in `quartz.config.default.yaml`). Custom CSS is `quartz/styles/custom.scss`.
 - `npx quartz build --serve` previews the site locally; CI installs with `npm ci` then builds.
+- `.github/workflows/deploy.yml` publishes two copies on every push to `v5`: `engindenizdogu.github.io/harbor` (with the "new home" banner) and `denizdogu.me` (via the `denizdogu.me` repo, which is generated output: never edit it by hand). `baseUrl` tells the two builds apart; see `quartz/util/primarySite.ts`.
 - `npm run check` runs `tsc --noEmit` and Prettier checks; `npm run format` formats.
 - Commits are normally automated "Quartz sync" snapshots from Obsidian. Manual commits and pushes happen only on the `/push` command (see CLAUDE.md).
