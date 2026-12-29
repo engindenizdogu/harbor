@@ -395,7 +395,7 @@ body[data-slug="toc"] .page[data-frame="harbor"] > #quartz-body {
 
 // Project and publication notes are part of the Portfolio: no explorer either, and the
 // same goes for the Experience page. The left column stays empty and matches the outline's
-// width, so the note itself is centered.
+// width, so the note itself is centered (the Experience page swaps the two, see below).
 body:is([data-slug^="portfolio/"], [data-slug^="publications/"], [data-slug="experience"]):not(
     [data-slug="portfolio/index"],
     [data-slug="publications/publications-moc"]
@@ -1988,6 +1988,22 @@ body[data-slug="experience"] .toc .toc-content {
     &[aria-current] {
       color: var(--dark);
       font-weight: 700;
+    }
+  }
+}
+
+// Wide screens: the outline takes the empty column on the left; the right one keeps the
+// content centered
+@media all and ($desktop) {
+  body[data-slug="experience"] #quartz-root > #quartz-body {
+    grid-template-areas:
+      "grid-moved grid-moved grid-moved"
+      "grid-topbar grid-topbar grid-topbar"
+      "grid-sidebar-right grid-center ."
+      "grid-footer grid-footer grid-footer";
+
+    & > .sidebar.right {
+      padding: 2rem 0.25rem 2rem 0;
     }
   }
 }
