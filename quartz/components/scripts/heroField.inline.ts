@@ -1,6 +1,6 @@
 // Home page hero: contour lines of a slowly drifting wave field, drawn in WebGL.
 // The cursor leaves a trail of heat that bends the lines and warms them from blue
-// to coral, then cools down. Without WebGL the hero keeps its CSS color blobs.
+// to coral, then cools down. Without WebGL the hero stays plain.
 
 const MAX_POINTS = 28 // length of the heat trail
 const SPACING = 18 // px between two trail points
@@ -195,7 +195,6 @@ function setupHeroField(hero: HTMLElement) {
   }
 
   hero.prepend(canvas)
-  hero.classList.add("has-field")
 
   const resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(hero)
@@ -219,7 +218,6 @@ function setupHeroField(hero: HTMLElement) {
     reducedMotion.removeEventListener("change", update)
     gl.getExtension("WEBGL_lose_context")?.loseContext()
     canvas.remove()
-    hero.classList.remove("has-field")
   })
 }
 

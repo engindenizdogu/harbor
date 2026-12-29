@@ -35,11 +35,6 @@
   --harbor-glass: rgba(255, 255, 255, 0.78);
   --harbor-glass-border: rgba(27, 34, 39, 0.07);
   --harbor-shadow-lift: 0 2px 4px rgba(27, 34, 39, 0.05), 0 18px 40px rgba(42, 59, 79, 0.12);
-  --harbor-hero-base: linear-gradient(135deg, #ffffff 0%, #f1f5fc 100%);
-  --harbor-blob-1: rgba(3, 136, 252, 0.42);
-  --harbor-blob-2: rgba(124, 92, 255, 0.32);
-  --harbor-blob-3: rgba(255, 107, 61, 0.26);
-  --harbor-blob-4: rgba(18, 163, 154, 0.2);
   --harbor-band-bg: linear-gradient(135deg, #e6effd 0%, #efeafd 55%, #fdeee8 100%);
   --harbor-radius: 8px;
   --harbor-radius-sm: 6px;
@@ -63,11 +58,6 @@
   --harbor-glass: rgba(18, 27, 39, 0.8);
   --harbor-glass-border: rgba(255, 255, 255, 0.07);
   --harbor-shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.4);
-  --harbor-hero-base: linear-gradient(135deg, #131d2b 0%, #0f1824 100%);
-  --harbor-blob-1: rgba(3, 136, 252, 0.36);
-  --harbor-blob-2: rgba(124, 92, 255, 0.26);
-  --harbor-blob-3: rgba(255, 107, 61, 0.16);
-  --harbor-blob-4: rgba(18, 163, 154, 0.16);
   --harbor-band-bg: linear-gradient(135deg, #15253b 0%, #1a2140 55%, #231e33 100%);
 }
 
@@ -172,6 +162,14 @@ h6,
 
 article {
   line-height: 1.7;
+
+  // Linked headings and footnotes stop below the sticky top bar (on phones it
+  // scrolls away with the page)
+  & [id] {
+    @media all and not ($mobile) {
+      scroll-margin-top: calc(var(--harbor-topbar-h) + 1rem);
+    }
+  }
 
   h2 {
     font-size: 1.55rem;
@@ -1160,7 +1158,7 @@ a.harbor-top-button {
 // Home page components (used from content/index.md)
 // ----------------------------------------------------------------------------
 
-// Hero: layered base gradient, blurred color blobs and a film-grain overlay
+// Hero: a bordered box in the page color, with the contour field drawn over it
 .harbor-hero {
   position: relative;
   isolation: isolate;
@@ -1172,36 +1170,11 @@ a.harbor-top-button {
   margin: 0.5rem 0 2.5rem;
   padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
   border-radius: 10px;
-  background: var(--harbor-hero-base);
+  background: var(--light);
   border: 1px solid var(--harbor-glass-border);
 
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  // Color blobs
-  // (positions are on the oversized layer: 25% + half the hero position)
-  &::before {
-    inset: -25%;
-    background:
-      radial-gradient(34% 46% at 68% 36%, var(--harbor-blob-1), transparent 72%),
-      radial-gradient(32% 40% at 54% 74%, var(--harbor-blob-2), transparent 72%),
-      radial-gradient(28% 40% at 30% 70%, var(--harbor-blob-3), transparent 72%),
-      radial-gradient(26% 34% at 34% 30%, var(--harbor-blob-4), transparent 72%);
-    filter: blur(28px);
-  }
-
-  // Film grain over the gradients
-  &::after {
-    @include harbor-grain;
-  }
-
-  // Contour field that reacts to the cursor (scripts/heroField.inline.ts). When it
-  // runs, it takes the place of the blobs and grain above.
+  // Contour field that reacts to the cursor (scripts/heroField.inline.ts). It fades
+  // in over the plain box, so nothing else changes when it loads.
   & .harbor-hero-field {
     position: absolute;
     inset: 0;
@@ -1209,15 +1182,6 @@ a.harbor-top-button {
     width: 100%;
     height: 100%;
     animation: harbor-fade-in 0.6s ease;
-  }
-
-  &.has-field {
-    background: var(--harbor-panel);
-
-    &::before,
-    &::after {
-      display: none;
-    }
   }
 
   // Too narrow for photo beside text: stack the photo above
